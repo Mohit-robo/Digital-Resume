@@ -1,5 +1,19 @@
 # Design rules for this site
 
+## Direction (current)
+Light, neutral and plain, in the style of a clean product page: off-white paper, hairline white surfaces,
+black primary buttons, a floating pill navigation bar and a dotted-grid hero. One sans family
+(Hanken Grotesk, self-hosted) carries headings and text. The one memorable element is the detection scene in
+the hero, drawn the way a detector overlay is drawn (boxes, classes, track IDs, trails), flat and 2D.
+Computer-vision vocabulary appears only where it is true to the work: the hero scene and viewfinder corners on video frames.
+
+Font note: Claude's own typefaces are proprietary and not licensed for reuse, so Hanken Grotesk is the nearest open match.
+Change `--font-display` and `--font-body` in `assets/css/style.css` to swap it.
+
+Source for the direction: the frontend-design skill from `anthropics/claude-plugins-official` (read from its repo)
+and the owner's reference screenshot. Avoid its list of generated-page tells: cream and terracotta, dark with one acid accent,
+identical rounded cards, tracked all-caps labels, mono labels, one accented word in a headline, arrows on links.
+
 Rules for anyone (or any coding agent) editing this portfolio. They combine three sources:
 Impeccable's craft floor, the Watermelon "make interfaces feel better" details, and the
 résumé rules from Jeff Su's "Write a Killer Résumé in the AI Era" (chapter titles only; the
@@ -20,13 +34,14 @@ transcript was not available). Everything lives in `assets/css/polish.css` unles
 - No eyebrows or section numbers above headings. No identical icon-and-text card grids, no nested cards.
 - No gradient text, decorative glow or blur, hard offset shadows, or side-stripe borders.
 - One elevation system: layered soft shadows, not border plus shadow.
+- Mono is only for measurement overlays inside the vision canvas. Labels are sentence case, never tracked all-caps.
 - Body measure 65-75ch, balanced headings, contrast at least 4.5:1 for body text.
 - Every control has hover, active, focus-visible and disabled states. Theme selection and focus rings.
 - One authored motion moment (staggered reveal plus metric count-up). Exponential ease-out. Respect reduced motion.
 - A modal only where a task needs interruption. Opening a project modal moves focus in and restores it on close.
 
 ## Details (from Watermelon)
-- Concentric radii: outer radius = inner radius + padding (cards 16px, media 10px).
+- Concentric radii: outer radius = inner radius + padding (cards 14px, media 10px).
 - Press feedback `scale(0.96)`; never below 0.95. Never `transition: all`; list exact properties.
 - Hit areas at least 40px, buttons 44px. Hover effects only under `@media (hover: hover)`.
 - `text-wrap: balance` on headings, `pretty` on body text, `font-variant-numeric: tabular-nums` on numbers.

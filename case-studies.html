@@ -68,7 +68,7 @@
 
           <div class="cs__block">
             <div class="cs__block-label">Problem</div>
-            <p>Traffic authorities needed simultaneous monitoring of 100+ live RTSP camera streams with real-time event detection — including traffic signal violations, vehicle classification, occupancy, ANPR, and face recognition — without frame-drop or alert delay at production scale.</p>
+            <p>Traffic authorities needed simultaneous monitoring of 150 live RTSP camera streams with real-time event detection — including traffic signal violations, vehicle classification, occupancy, ANPR, and face recognition — without frame-drop or alert delay at production scale.</p>
           </div>
 
           <div class="cs__block">
@@ -80,7 +80,7 @@
             <div class="cs__block-label">Architecture</div>
             <div class="cs__pipeline">
               <div class="pipeline-steps">
-                <div class="pipeline-step"><div class="pipeline-step__box">100x RTSP Feeds</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">150x RTSP Feeds</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">DeepStream Pipeline</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">Triton (TensorRT)</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">Kafka Event Bus</div><div class="pipeline-step__arrow">&rarr;</div></div>
@@ -103,7 +103,7 @@
           <div class="cs__block">
             <div class="cs__block-label">Challenges &amp; Solutions</div>
             <div class="cs__challenges">
-              <div class="cs__challenge-item">Scaling to 100 simultaneous streams without GPU memory overflow &rarr; multi-process DeepStream bins with batching and stream mux optimization</div>
+              <div class="cs__challenge-item">Scaling to 150 simultaneous streams without GPU memory overflow &rarr; multi-process DeepStream bins with batching and stream mux optimization</div>
               <div class="cs__challenge-item">Low-latency event delivery across modules &rarr; Kafka partitioning with per-stream topics and consumer groups</div>
               <div class="cs__challenge-item">Model serving for 5+ concurrent analytics tasks per stream &rarr; Triton dynamic batching with per-model concurrency controls</div>
               <div class="cs__challenge-item">Real-time face matching across non-overlapping views &rarr; FAISS-backed feature vector store for sub-millisecond similarity search</div>
@@ -113,8 +113,8 @@
           <div class="cs__block">
             <div class="cs__block-label">Outcome</div>
             <div class="cs__outcomes">
-              <div class="outcome-card"><div class="outcome-card__value">100</div><div class="outcome-card__label">Live RTSP Streams</div></div>
-              <div class="outcome-card"><div class="outcome-card__value">30 FPS</div><div class="outcome-card__label">Maintained per Stream</div></div>
+              <div class="outcome-card"><div class="outcome-card__value">150</div><div class="outcome-card__label">Live RTSP Streams</div></div>
+              <div class="outcome-card"><div class="outcome-card__value">~20 FPS</div><div class="outcome-card__label">Per Stream</div></div>
               <div class="outcome-card"><div class="outcome-card__value">5+</div><div class="outcome-card__label">Parallel Analytics Modules</div></div>
               <div class="outcome-card"><div class="outcome-card__value">&lt;500ms</div><div class="outcome-card__label">Alert Latency</div></div>
             </div>
