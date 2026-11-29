@@ -4,26 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohit Gaikwad | Sr. AIML Engineer | CV, VLM &amp; Inference Systems</title>
+  <title>Mohit Gaikwad | Senior AIML Engineer, Computer Vision</title>
   <meta name="description"
     content="Sr. AIML Engineer with 4+ years building real-time computer vision systems and serving VLMs/LLMs (vLLM, Qwen-VL LoRA/QLoRA) across surveillance, industrial inspection, and edge deployment.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://mohit-robo.github.io/Digital-Resume/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohit Gaikwad">
-  <meta property="og:title" content="Mohit Gaikwad | Computer Vision Systems Engineer">
+  <meta property="og:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
   <meta property="og:description" content="Production-focused Computer Vision Engineer specializing in real-time AI systems, surveillance, industrial inspection, and edge deployment.">
   <meta property="og:url" content="https://mohit-robo.github.io/Digital-Resume/">
   <meta property="og:image" content="https://mohit-robo.github.io/Digital-Resume/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mohit Gaikwad | Computer Vision Systems Engineer">
+  <meta name="twitter:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
   <meta name="twitter:description" content="Production-focused Computer Vision Engineer specializing in real-time AI systems, surveillance, industrial inspection, and edge deployment.">
   <meta name="twitter:image" content="https://mohit-robo.github.io/Digital-Resume/assets/img/og-image.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/modals.css">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <meta name="theme-color" content="#0D0F14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
+  <meta property="og:description" content="Production computer vision systems: real-time video analytics, industrial inspection, edge deployment and a self-hosted CV platform.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohit Gaikwad","jobTitle":"Senior AIML Engineer","sameAs":["https://github.com/Mohit-robo","https://www.linkedin.com/in/mohit-gaikwad-688479193/","https://medium.com/@mohit_gaikwad"]}</script>
 </head>
 
 <body>
@@ -59,8 +68,8 @@
       <div class="container hero__inner">
         <div class="hero__content reveal">
           <div class="hero__badge">Open to Opportunities</div>
-          <h1 class="hero__name">Mohit <span class="accent">Gaikwad</span></h1>
-          <div class="hero__role">Sr. AIML Engineer &middot; CV &amp; VLM Systems</div>
+          <h1 class="hero__name">Mohit Gaikwad</h1>
+          <div class="hero__role">Senior AIML Engineer, computer vision and real-time AI systems</div>
           <p class="hero__tagline">
             Building production-grade computer vision and VLM/LLM serving systems for surveillance, industrial
             inspection, and real-time analytics.
@@ -88,30 +97,12 @@
         </div>
 
         <div class="hero__visual reveal">
-          <svg class="pipeline-svg" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="50" y="50" width="200" height="60" rx="8" stroke="var(--accent)" stroke-width="2"
-              fill="var(--surface)" />
-            <text x="150" y="85" fill="var(--text)" font-family="JetBrains Mono" font-size="14"
-              text-anchor="middle">RTSP Stream</text>
-
-            <line x1="150" y1="110" x2="150" y2="150" stroke="var(--border-hover)" stroke-width="2"
-              stroke-dasharray="4 4" />
-            <circle cx="150" cy="130" r="4" fill="var(--accent)" />
-
-            <rect x="50" y="150" width="200" height="60" rx="8" stroke="var(--accent)" stroke-width="2"
-              fill="var(--surface)" />
-            <text x="150" y="185" fill="var(--text)" font-family="JetBrains Mono" font-size="14"
-              text-anchor="middle">TensorRT Inference</text>
-
-            <line x1="150" y1="210" x2="150" y2="250" stroke="var(--border-hover)" stroke-width="2"
-              stroke-dasharray="4 4" />
-            <circle cx="150" cy="230" r="4" fill="var(--accent)" />
-
-            <rect x="50" y="250" width="200" height="60" rx="8" stroke="var(--accent)" stroke-width="2"
-              fill="var(--surface)" />
-            <text x="150" y="285" fill="var(--text)" font-family="JetBrains Mono" font-size="14"
-              text-anchor="middle">Real-Time Analytics</text>
-          </svg>
+          <figure class="vision">
+            <div class="vision__frame">
+              <canvas id="vision-canvas" role="img" aria-label="Simulated traffic scene with tracked vehicles, bounding boxes, class labels and track IDs"></canvas>
+            </div>
+            <figcaption>A simulated scene showing the kind of output the pipelines produce: boxes, classes, track IDs and trails. Not production footage.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -296,7 +287,7 @@
         <div class="card project-card pro-card" data-modal="sentinel">
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">Sentinel: Traffic Monitoring</h3>
-          <p class="project-card__desc">150 RTSP streams &middot; ~20 FPS &middot; DeepStream + Triton + Redis + Kafka.
+          <p class="project-card__desc">150 RTSP streams at ~20 FPS. DeepStream + Triton + Redis + Kafka.
             Detection &rarr; ANPR &rarr; Face Recognition &rarr; Traffic Signal Violations &rarr; Occupancy Analytics
             across multiple camera views, with visual RAG for VLM verification.</p>
           <div class="project-card__metrics">
@@ -307,7 +298,7 @@
             <span class="project-card__metric">Redis</span>
           </div>
           <div class="project-card__footer">
-            <a href="case-studies.html#sentinel" class="project-card__link">Case Study &rarr;</a>
+            <a href="case-studies.html#sentinel" class="project-card__link">Case study</a>
             <span class="project-card__expand-hint">Click to expand</span>
           </div>
         </div>
@@ -334,7 +325,7 @@
         <div class="card project-card pro-card" data-modal="reid">
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">Multi-Camera Drive-Thru ReID</h3>
-          <p class="project-card__desc">500+ cameras &middot; 20+ locations &middot; Identity mismatch reduced from
+          <p class="project-card__desc">500+ cameras, 20+ locations, Identity mismatch reduced from
             12&ndash;15% &rarr; 2&ndash;5% using custom cross-camera ReID with iterative failure-case retraining.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">ReID</span>
@@ -344,7 +335,7 @@
             <span class="project-card__metric">MongoDB</span>
           </div>
           <div class="project-card__footer">
-            <a href="case-studies.html#reid" class="project-card__link">Case Study &rarr;</a>
+            <a href="case-studies.html#reid" class="project-card__link">Case study</a>
             <span class="project-card__expand-hint">Click to expand</span>
           </div>
         </div>
@@ -353,8 +344,7 @@
         <div class="card project-card pro-card" data-modal="bottle">
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">High-Speed Bottle Inspection</h3>
-          <p class="project-card__desc">200 bottles/min &middot; &gt;95% accuracy &middot; &lt;1.5% false acceptance
-            &middot; ~90% manual effort reduced. Unsupervised + supervised hybrid anomaly detection at sub-200ms
+          <p class="project-card__desc">200 bottles/min, &gt;95% accuracy, &lt;1.5% false acceptance, ~90% manual effort reduced. Unsupervised + supervised hybrid anomaly detection at sub-200ms
             latency.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">Anomaly Detection</span>
@@ -362,7 +352,7 @@
             <span class="project-card__metric">Real-time Inference</span>
           </div>
           <div class="project-card__footer">
-            <a href="case-studies.html#bottle" class="project-card__link">Case Study &rarr;</a>
+            <a href="case-studies.html#bottle" class="project-card__link">Case study</a>
             <span class="project-card__expand-hint">Click to expand</span>
           </div>
         </div>
@@ -380,17 +370,42 @@
             <span class="project-card__metric">Pipeline Orchestration</span>
           </div>
           <div class="project-card__footer">
-            <a href="case-studies.html#watch" class="project-card__link">Case Study &rarr;</a>
+            <a href="case-studies.html#watch" class="project-card__link">Case study</a>
             <span class="project-card__expand-hint">Click to expand</span>
           </div>
         </div>
 
-        <!-- Project 5 -->
+        <!-- Project 5 (lead personal project) -->
+        <div class="card project-card personal-card personal-card--lead pro-card" data-modal="optivity">
+          <div class="project-card__badge personal">Personal Project &middot; Featured</div>
+          <h3 class="project-card__title">Optivity: Self-Hosted Computer Vision Platform</h3>
+          <p class="project-card__desc">An on-premises computer vision platform covering the full lifecycle: dataset
+            ingestion, in-browser annotation, versioning, containerised training (D-FINE detection and segmentation,
+            ResNet / Swin / ConvNeXt / DINOv3 classifiers), evaluation, and ONNX / OpenVINO export. CPU inference at
+            16.75 ms/frame with OpenVINO. No cloud dependencies.</p>
+          <div class="project-card__metrics">
+            <span class="project-card__metric">FastAPI</span>
+            <span class="project-card__metric">Next.js</span>
+            <span class="project-card__metric">PostgreSQL</span>
+            <span class="project-card__metric">Docker</span>
+            <span class="project-card__metric">OpenVINO</span>
+            <span class="project-card__metric">D-FINE</span>
+          </div>
+          <div class="project-card__video project-card__video--large">
+            <iframe src="https://drive.google.com/file/d/1EBRSEs-7uqsKWwPOW1njRTU4lki1c5zc/preview" title="Optivity platform demo"
+              loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+          <div class="project-card__footer">
+            <span class="project-card__expand-hint">Click to expand</span>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
         <div class="card project-card personal-card pro-card" data-modal="oneanomaly">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneAnomaly</h3>
-          <p class="project-card__desc">Hybrid cloud-edge anomaly detection software. FAISS vector search &middot; Local
-            GPU inference &middot; Cloud UI.</p>
+          <p class="project-card__desc">Hybrid cloud-edge anomaly detection software. FAISS vector search, Local
+            GPU inference, Cloud UI.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">FAISS</span>
             <span class="project-card__metric">Vector Search</span>
@@ -398,16 +413,16 @@
             <span class="project-card__metric">FastAPI</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/1Pe55xFPka3QdtNQP5wq02QVEKxybPMWf/preview" allow="autoplay"
+            <iframe loading="lazy" src="https://drive.google.com/file/d/1Pe55xFPka3QdtNQP5wq02QVEKxybPMWf/preview" allow="autoplay"
               allowfullscreen></iframe>
           </div>
           <div class="project-card__footer">
             <a href="https://github.com/Mohit-robo/OneAnomaly" target="_blank" rel="noopener noreferrer"
-              class="project-card__link">GitHub Repo &rarr;</a>
+              class="project-card__link">GitHub repo</a>
           </div>
         </div>
 
-        <!-- Project 6 -->
+        <!-- Project 7 -->
         <div class="card project-card personal-card pro-card" data-modal="oneproductiq">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneProductIQ</h3>
@@ -420,34 +435,15 @@
             <span class="project-card__metric">Multimodal</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/1p_Q4UMxs6cwAH6eFBvM9XaSNTryGsFqA/preview" allow="autoplay"
+            <iframe loading="lazy" src="https://drive.google.com/file/d/1p_Q4UMxs6cwAH6eFBvM9XaSNTryGsFqA/preview" allow="autoplay"
               allowfullscreen></iframe>
           </div>
           <div class="project-card__footer">
             <a href="https://github.com/Mohit-robo/OneProductIQ" target="_blank" rel="noopener noreferrer"
-              class="project-card__link">GitHub Repo &rarr;</a>
+              class="project-card__link">GitHub repo</a>
           </div>
         </div>
 
-        <!-- Project 7 -->
-        <div class="card project-card personal-card pro-card" data-modal="oneeye">
-          <div class="project-card__badge personal">Personal Project</div>
-          <h3 class="project-card__title">OneEye</h3>
-          <p class="project-card__desc">An advanced computer vision system prototype exploring scalable, real-time
-            monitoring architectures with a focus on edge deployment and multi-stream processing.</p>
-          <div class="project-card__metrics">
-            <span class="project-card__metric">Computer Vision</span>
-            <span class="project-card__metric">Architecture</span>
-          </div>
-          <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/19tzTw2nXWbsfilAGK9BaxfdkZVoHF_cT/preview" allow="autoplay"
-              allowfullscreen></iframe>
-          </div>
-          <div class="project-card__footer">
-            <a href="https://github.com/Mohit-robo/OneEye" target="_blank" rel="noopener noreferrer"
-              class="project-card__link">GitHub Repo &rarr;</a>
-          </div>
-        </div>
 
       </div>
     </section>
@@ -460,7 +456,7 @@
         <p class="contact-cta__sub">Available for full-time roles, contract projects, and technical collaborations in
           computer vision and AI systems engineering.</p>
         <div class="contact-cta__actions">
-          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary">Send Email &rarr;</a>
+          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary">Send email</a>
           <a href="https://www.linkedin.com/in/mohit-gaikwad-688479193/" target="_blank" rel="noopener noreferrer"
             class="btn btn--outline">LinkedIn</a>
         </div>
@@ -522,6 +518,7 @@
   </div>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/vision.js"></script>
   <script src="assets/js/modals.js"></script>
 </body>
 

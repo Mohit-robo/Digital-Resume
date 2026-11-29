@@ -83,6 +83,25 @@ const PROJECT_DATA = {
   },
 
   // ---- Personal Projects ----
+  optivity: {
+    index: 'Personal Project',
+    title: 'Optivity: Self-Hosted Computer Vision Platform',
+    problem: 'Teams that cannot send data to the cloud still need a full computer vision workflow: labelling, dataset versioning, training, evaluation and deployment. Hosted tools assume cloud storage and per-image pricing.',
+    approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through an API and SDK modelled on the Roboflow workflow.',
+    challenges: [
+      'Running training on any machine → workers register and heartbeat, claim jobs with SELECT FOR UPDATE SKIP LOCKED, and publish checkpoints to S3 with sha256-verified caching',
+      'Many architectures behind one UI → a model registry that describes each architecture, its task and its trainer, so D-FINE, ResNet and timm models share one flow',
+      'Fast inference without GPUs → OpenVINO IR export of D-FINE checkpoints',
+      'Dataset quality → spatial health heatmaps, class ontology checks and RoboQL search',
+    ],
+    outcomes: [
+      { value: '16.75 ms', label: 'OpenVINO CPU / frame' },
+      { value: '22.6 ms', label: 'ONNX Runtime CPU / frame' },
+      { value: 'Detect + Classify', label: 'Task Types' },
+      { value: '0', label: 'Cloud Dependencies' },
+    ],
+    tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'Docker', 'OpenVINO', 'ONNX', 'D-FINE', 'DINOv3', 'MLOps'],
+  },
   oneanomaly: {
     index: 'Personal Project',
     title: 'OneAnomaly',
@@ -119,25 +138,6 @@ const PROJECT_DATA = {
     ],
     tags: ['VLM', 'Qwen3-VL', 'RAG', 'Prompt Engineering', 'Multimodal', 'LangChain'],
     caseStudyLink: 'https://github.com/Mohit-robo/OneProductIQ',
-    caseStudyLabel: 'GitHub Repo',
-  },
-  oneeye: {
-    index: 'Personal Project',
-    title: 'OneEye',
-    problem: 'Prototype exploration of scalable real-time monitoring architectures — targeting the challenge of processing multiple simultaneous video streams on resource-constrained edge hardware.',
-    approach: 'Modular pipeline design with pluggable inference backends, focused on Jetson-class edge deployment and multi-stream RTSP processing with minimal resource overhead.',
-    challenges: [
-      'Multi-stream processing on edge GPU → async pipeline stages with shared model instances',
-      'Memory constraints on Jetson → INT8 quantisation and model pruning',
-      'Architecture modularity → plugin-style detector/tracker interfaces for swappable components',
-    ],
-    outcomes: [
-      { value: 'Edge', label: 'Optimised' },
-      { value: 'Multi-stream', label: 'RTSP Processing' },
-      { value: 'Modular', label: 'Plugin Architecture' },
-    ],
-    tags: ['Computer Vision', 'Edge AI', 'Jetson', 'RTSP', 'Real-time'],
-    caseStudyLink: 'https://github.com/Mohit-robo/OneEye',
     caseStudyLabel: 'GitHub Repo',
   },
 };
@@ -185,7 +185,7 @@ function buildModalHTML(data) {
       <div class="modal-tags">${tagsHTML}</div>
     </div>
 
-    <a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} &rarr;</a>
+    ${data.caseStudyLink ? `<a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} </a>` : ''}
   `;
 }
 
@@ -195,6 +195,20 @@ function buildModalHTML(data) {
   const closeBtn = document.getElementById('modal-close');
 
   if (!overlay) return;
+
+  let lastFocus = null;
+
+  // Cards are keyboard-reachable and open on Enter or Space
+  document.querySelectorAll('.pro-card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
 
   // Open modal on pro-card click (but NOT on case study link click)
   document.querySelectorAll('.pro-card').forEach(card => {
@@ -208,14 +222,17 @@ function buildModalHTML(data) {
       if (!data) return;
 
       content.innerHTML = buildModalHTML(data);
+      lastFocus = card;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      closeBtn.focus();
     });
   });
 
   function closeModal() {
     overlay.classList.remove('open');
     document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   closeBtn.addEventListener('click', closeModal);

@@ -78,7 +78,7 @@
 }
 
 .cap-group__tags .tag:hover {
-  background: rgba(0,194,168,0.2);
+  background: rgba(11,122,90,0.2);
   border-color: var(--accent);
   transform: translateY(-1px);
 }
