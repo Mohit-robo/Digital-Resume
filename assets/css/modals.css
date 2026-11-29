@@ -4,7 +4,7 @@
 
 /* ---- Large video for personal project cards ---- */
 .project-card__video--large {
-  height: 300px;
+  aspect-ratio: 16 / 9;
 }
 
 .project-card__video--large iframe {
@@ -17,6 +17,15 @@
 /* Personal cards span full grid width on wider screens */
 .personal-card {
   grid-column: span 1;
+}
+
+/* Lead personal project spans the full grid width */
+.personal-card--lead {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+  .personal-card--lead .project-card__video { max-width: 860px; margin-inline: auto; }
 }
 
 /* Expand hint */
@@ -269,5 +278,4 @@
 
 @media (max-width: 600px) {
   .modal { padding: 1.5rem; }
-  .project-card__video--large { height: 220px; }
 }
