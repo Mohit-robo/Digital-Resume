@@ -52,3 +52,8 @@ transcript was not available). Everything lives in `assets/css/polish.css` unles
 - Project grid is 6 columns: professional cards span 3, small personal cards span 2, the lead spans all.
   At 900px small personal cards span 3; at 600px everything is one column.
 - Check at 390, 768 and 1280px: no horizontal scroll, no cropped text.
+
+## Expertise page structure
+Platforms first (Optivity, Sentinel: a short summary on the left, a plain feature list on the right, no card grid),
+then Skills and tools in two columns, then progression. Numbering appears only on the Optivity workflow and the
+progression timeline, where order is real. Keep platform copy to what the products do, taken from the owner's own demos.

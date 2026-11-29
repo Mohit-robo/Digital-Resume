@@ -221,3 +221,93 @@
 @media (max-width: 600px) {
   .evo-step__line { height: 40px; }
 }
+
+/* ---- RESTRUCTURED PAGE: platforms, skills, progression ---- */
+
+.page-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.75rem; }
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 4px;
+}
+.page-nav a:hover { text-decoration-color: var(--text); }
+
+.block-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 2rem;
+  scroll-margin-top: 6rem;
+}
+
+.platforms { padding-top: 3rem; }
+
+.platform {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem 4rem;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 6rem;
+}
+
+.platform__intro { align-self: start; position: sticky; top: 6rem; }
+.platform__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+}
+.platform__summary { color: var(--text-dim); max-width: 46ch; }
+.platform__where { color: var(--text-muted); max-width: 46ch; margin-top: 0.75rem; }
+.platform__links { margin-top: 1.25rem; }
+.platform__links a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 4px;
+}
+.platform__links a:hover { text-decoration-color: var(--text); }
+
+/* A real sequence, so numbering carries information */
+.flow { list-style: none; counter-reset: step; margin-top: 1.5rem; display: grid; gap: 0.35rem; }
+.flow li { counter-increment: step; display: flex; gap: 0.75rem; align-items: baseline; color: var(--text-dim); }
+.flow li::before {
+  content: counter(step);
+  min-width: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.feature-list { margin: 0; }
+.feature { padding: 1.1rem 0; border-top: 1px solid var(--border); }
+.feature:first-child { border-top: 0; padding-top: 0; }
+.feature dt { font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.feature dd { margin: 0; color: var(--text-muted); max-width: 62ch; }
+
+.skills { padding-top: 2.5rem; border-top: 1px solid var(--border); }
+.skills .capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+}
+.skills .cap-group { border: 0; padding: 0; }
+.skills .cap-group__header { margin-bottom: 1rem; }
+.skills .cap-group__title { font-size: 1.0625rem; font-weight: 600; }
+
+.evolution { border-top: 1px solid var(--border); padding-top: 3rem; }
+.evolution__title.block-title { margin-bottom: 2rem; }
+
+@media (max-width: 900px) {
+  .platform { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .platform__intro { position: static; }
+  .skills .capabilities { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
