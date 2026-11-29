@@ -1,0 +1,112 @@
+/* ============================================================
+   POLISH LAYER — loaded after every page stylesheet.
+   Rules come from DESIGN.md (Impeccable craft floor, Watermelon
+   "make interfaces feel better" details, résumé-in-the-AI-era rules).
+   ============================================================ */
+
+:root {
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-card:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover:
+    0 0 0 1px rgba(0, 194, 168, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 18px 36px -14px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+/* ---- Content must be readable without JavaScript (ATS and crawlers) ---- */
+.reveal { opacity: 1; transform: none; }
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ---- Type ---- */
+h1, h2, h3, .section__title, .contact-cta__title { text-wrap: balance; }
+p, li, .project-card__desc { text-wrap: pretty; }
+.metric__value, .outcome-card__value, .modal-outcome-value { font-variant-numeric: tabular-nums; }
+.section__label, .contact-cta__label { display: none; } /* no eyebrows above headings */
+
+/* ---- Browser surfaces ---- */
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
+a:focus-visible, button:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ---- Buttons: exact transitions, press feedback, 44px hit area ---- */
+.btn {
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 10px;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out), transform 120ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.btn:active { transform: scale(0.96); }
+.btn--primary { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.btn--primary:hover { box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); transform: none; }
+.btn--primary:active { transform: scale(0.96); }
+.nav__cta { min-height: 40px; }
+.nav__hamburger, .nav__mobile-close, .modal__close { min-width: 44px; min-height: 44px; }
+
+/* ---- Cards: one elevation system (shadow, not border + shadow) ---- */
+.card {
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out),
+    opacity 420ms var(--ease-out);
+}
+.card::before { display: none; }
+.card:active { transform: scale(0.995); }
+@media (hover: hover) {
+  .card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); transition-delay: 0s !important; }
+}
+.project-card { cursor: pointer; }
+.project-card__video, .project-card__video iframe { border-radius: var(--radius-inner); }
+.project-card__video { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.tag, .project-card__metric { border-radius: 6px; }
+
+/* Lead personal project reads as the featured piece */
+.personal-card--lead { box-shadow: 0 0 0 1px rgba(0, 194, 168, 0.3), 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.6); }
+
+/* ---- Modal: small enter animation, no layout jump ---- */
+.modal-overlay .modal { transform: translateY(8px) scale(0.985); transition: transform 240ms var(--ease-out); }
+.modal-overlay.open .modal { transform: none; }
+
+/* ---- Narrow screens ---- */
+@media (max-width: 600px) {
+  .card { padding: 1.25rem; }
+  .btn { width: 100%; }
+  .hero__ctas { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .btn, .modal-overlay .modal { transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---- Project grid: 2 across for professional work, 3 across for small personal
+   projects, full width for the lead. No orphan cards. ---- */
+.projects__grid { grid-template-columns: repeat(6, 1fr); }
+.projects__grid > .project-card { grid-column: span 3; }
+.projects__grid > .personal-card { grid-column: span 2; }
+.projects__grid > .personal-card--lead { grid-column: 1 / -1; }
+
+@media (max-width: 900px) {
+  .projects__grid > .personal-card { grid-column: span 3; }
+  .projects__grid > .personal-card--lead { grid-column: 1 / -1; }
+  .projects__grid > .personal-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .projects__grid { grid-template-columns: 1fr; }
+  .projects__grid > .project-card,
+  .projects__grid > .personal-card,
+  .projects__grid > .personal-card--lead { grid-column: 1 / -1; }
+}

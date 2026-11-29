@@ -215,6 +215,20 @@ function buildModalHTML(data) {
 
   if (!overlay) return;
 
+  let lastFocus = null;
+
+  // Cards are keyboard-reachable and open on Enter or Space
+  document.querySelectorAll('.pro-card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
   // Open modal on pro-card click (but NOT on case study link click)
   document.querySelectorAll('.pro-card').forEach(card => {
     card.addEventListener('click', (e) => {
@@ -227,14 +241,17 @@ function buildModalHTML(data) {
       if (!data) return;
 
       content.innerHTML = buildModalHTML(data);
+      lastFocus = card;
       overlay.classList.add('open');
       document.body.style.overflow = 'hidden';
+      closeBtn.focus();
     });
   });
 
   function closeModal() {
     overlay.classList.remove('open');
     document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   closeBtn.addEventListener('click', closeModal);

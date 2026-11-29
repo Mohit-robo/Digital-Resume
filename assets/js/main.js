@@ -101,3 +101,38 @@ document.querySelectorAll('[data-stagger]').forEach(container => {
     child.style.transitionDelay = `${i * 80}ms`;
   });
 });
+
+/* ---- Count-up for hero metrics (one authored motion moment) ---- */
+(function initMetricCounters() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const values = document.querySelectorAll('.metric__value');
+  if (reduce || !values.length || !('IntersectionObserver' in window)) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+
+      // The number is the first text node; the "+" or "/min" suffix lives in a span.
+      const node = Array.from(entry.target.childNodes).find(n => n.nodeType === 3);
+      if (!node) return;
+      const final = node.textContent.trim();
+      const target = parseFloat(final);
+      if (Number.isNaN(target)) return;
+
+      const decimals = (final.split('.')[1] || '').length;
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+        node.textContent = (target * eased).toFixed(decimals);
+        if (t < 1) requestAnimationFrame(tick);
+        else node.textContent = final;
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+
+  values.forEach(v => io.observe(v));
+})();
