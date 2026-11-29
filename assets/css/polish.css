@@ -110,3 +110,17 @@ a:focus-visible, button:focus-visible { box-shadow: var(--focus-ring); }
   .projects__grid > .personal-card,
   .projects__grid > .personal-card--lead { grid-column: 1 / -1; }
 }
+
+/* ---- Other pages ---- */
+.cs__index, .exploration__label { display: none; }       /* no eyebrows above headings */
+.exploration {                                            /* full tint, not a side stripe */
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 1px rgba(0, 194, 168, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+}
+.cs-toc__link { min-height: 40px; display: flex; align-items: center; }
+.about__callout {
+  border: 0;
+  border-radius: var(--radius-inner);
+  box-shadow: 0 0 0 1px rgba(0, 194, 168, 0.22), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
