@@ -83,6 +83,25 @@ const PROJECT_DATA = {
   },
 
   // ---- Personal Projects ----
+  optivity: {
+    index: 'Personal Project',
+    title: 'Optivity: Self-Hosted Computer Vision Platform',
+    problem: 'Teams that cannot send data to the cloud still need a full computer vision workflow: labelling, dataset versioning, training, evaluation and deployment. Hosted tools assume cloud storage and per-image pricing.',
+    approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through an API and SDK modelled on the Roboflow workflow.',
+    challenges: [
+      'Running training on any machine → workers register and heartbeat, claim jobs with SELECT FOR UPDATE SKIP LOCKED, and publish checkpoints to S3 with sha256-verified caching',
+      'Many architectures behind one UI → a model registry that describes each architecture, its task and its trainer, so D-FINE, ResNet and timm models share one flow',
+      'Fast inference without GPUs → OpenVINO IR export of D-FINE checkpoints',
+      'Dataset quality → spatial health heatmaps, class ontology checks and RoboQL search',
+    ],
+    outcomes: [
+      { value: '16.75 ms', label: 'OpenVINO CPU / frame' },
+      { value: '22.6 ms', label: 'ONNX Runtime CPU / frame' },
+      { value: 'Detect + Classify', label: 'Task Types' },
+      { value: '0', label: 'Cloud Dependencies' },
+    ],
+    tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'Docker', 'OpenVINO', 'ONNX', 'D-FINE', 'DINOv3', 'MLOps'],
+  },
   oneanomaly: {
     index: 'Personal Project',
     title: 'OneAnomaly',
@@ -185,7 +204,7 @@ function buildModalHTML(data) {
       <div class="modal-tags">${tagsHTML}</div>
     </div>
 
-    <a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} &rarr;</a>
+    ${data.caseStudyLink ? `<a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} &rarr;</a>` : ''}
   `;
 }
 
