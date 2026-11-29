@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mohit Gaikwad | Computer Vision Systems Engineer</title>
+  <title>Mohit Gaikwad | Sr. AIML Engineer | CV, VLM &amp; Inference Systems</title>
   <meta name="description"
-    content="Production-focused Computer Vision Engineer specializing in real-time AI systems, surveillance, industrial inspection, and edge deployment.">
+    content="Sr. AIML Engineer with 4+ years building real-time computer vision systems and serving VLMs/LLMs (vLLM, Qwen-VL LoRA/QLoRA) across surveillance, industrial inspection, and edge deployment.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://mohit-robo.github.io/Digital-Resume/">
   <meta property="og:type" content="website">
@@ -60,10 +60,10 @@
         <div class="hero__content reveal">
           <div class="hero__badge">Open to Opportunities</div>
           <h1 class="hero__name">Mohit <span class="accent">Gaikwad</span></h1>
-          <div class="hero__role">Computer Vision Engineer &middot; AI Systems Engineer</div>
+          <div class="hero__role">Sr. AIML Engineer &middot; CV &amp; VLM Systems</div>
           <p class="hero__tagline">
-            Building production-grade computer vision systems for surveillance, industrial inspection, and real-time
-            analytics.
+            Building production-grade computer vision and VLM/LLM serving systems for surveillance, industrial
+            inspection, and real-time analytics.
           </p>
           <div class="hero__ctas">
             <a href="#projects" class="btn btn--outline">Explore Projects</a>
@@ -73,7 +73,7 @@
 
           <div class="hero__metrics">
             <div class="metric">
-              <div class="metric__value">3.5<span>+</span></div>
+              <div class="metric__value">4<span>+</span></div>
               <div class="metric__label">Years Experience</div>
             </div>
             <div class="metric">
@@ -124,12 +124,13 @@
       </div>
       <div class="about__grid">
         <div class="about__text">
-          <p>Production-focused Computer Vision Engineer with 3.5+ years of experience designing and deploying real-time
-            AI systems across video analytics, surveillance, industrial inspection, and robotics. Specialized in
-            end-to-end vision pipelines, from model optimization using TensorRT, Triton and DeepStream to edge
-            deployment on Jetson devices. At Wobot.ai, built multi-camera ReID systems covering 500+ live cameras across
-            20+ restaurant locations. At Griffyn Robotech, currently engineering industrial inspection pipelines
-            processing 200 units per minute with 95%+ accuracy. My work sits at the intersection of computer vision and
+          <p>Sr. AIML Engineer with 4+ years of production experience building, fine-tuning and serving vision, VLM and
+            LLM systems across video analytics, surveillance, industrial inspection, and robotics. Specialized in
+            end-to-end pipelines, from model optimization using TensorRT, Triton and DeepStream to edge deployment on
+            Jetson devices, and from LoRA/QLoRA fine-tuning to vLLM serving of Qwen-VL models. At Wobot.ai, built
+            multi-camera ReID systems covering 500+ live cameras across 20+ restaurant locations. At Griffyn Robotech,
+            run a 150-stream traffic platform at ~20 FPS, industrial inspection at 200 units per minute, and
+            VLM/LLM serving under real latency budgets. My work sits at the intersection of computer vision and
             systems engineering, writing code that ships, stays stable, and solves real operational problems.</p>
         </div>
         <div class="about__callouts">
@@ -166,8 +167,8 @@
           <div class="timeline__header">
             <div class="timeline__meta">
               <span class="timeline__date">Nov 2024 &mdash; Present &middot; Griffyn Robotech</span>
-              <span class="timeline__title">Computer Vision Engineer</span>
-              <span class="timeline__subtitle">Industrial Inspection Systems and Video Analytics</span>
+              <span class="timeline__title">Sr. AIML Engineer</span>
+              <span class="timeline__subtitle">Video Analytics, Industrial Inspection and VLM/LLM Systems</span>
             </div>
             <div class="timeline__chevron">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -179,8 +180,13 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Sentinel: 100 RTSP stream traffic platform (DeepStream + Redis + Kafka) with face recognition, ANPR,
-                  vehicle classification, occupancy detection and Traffic Signal Violations</li>
+                <li>Sentinel: 150 RTSP stream traffic platform at ~20 FPS (DeepStream + Triton + Redis + Kafka) with
+                  face recognition, ANPR, vehicle classification, occupancy detection and Traffic Signal Violations,
+                  plus visual RAG for VLM verification</li>
+                <li>Serve VLMs/LLMs on vLLM via OpenAI API (Qwen-VL 2B/3B, Qwen3 4B, Cosmos 32B) with LoRA/QLoRA
+                  adapters; ~2.5&ndash;3s per 100 concurrent images at ~25% GPU memory</li>
+                <li>Fine-tuned Qwen-VL adapters (LoRA/QLoRA, Unsloth) for attribute extraction and scene understanding;
+                  SigLIP, CLIP and DINOv3 embeddings for retrieval and zero-shot classification</li>
                 <li>High-speed bottle inspection: 200 bottles/min, 95%+ accuracy, &lt;1.5% false acceptance rate. 90%
                   manual effort reduction. Multi camera Inspection System</li>
                 <li>Wrist-watch defect detection: 73% cycle-time reduction (30s &rarr; 8s)</li>
@@ -290,9 +296,9 @@
         <div class="card project-card pro-card" data-modal="sentinel">
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">Sentinel: Traffic Monitoring</h3>
-          <p class="project-card__desc">100 RTSP streams &middot; 30 FPS &middot; DeepStream + Triton + Redis + Kafka.
+          <p class="project-card__desc">150 RTSP streams &middot; ~20 FPS &middot; DeepStream + Triton + Redis + Kafka.
             Detection &rarr; ANPR &rarr; Face Recognition &rarr; Traffic Signal Violations &rarr; Occupancy Analytics
-            across multiple camera views.</p>
+            across multiple camera views, with visual RAG for VLM verification.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">DeepStream</span>
             <span class="project-card__metric">TensorRT</span>
@@ -303,6 +309,24 @@
           <div class="project-card__footer">
             <a href="case-studies.html#sentinel" class="project-card__link">Case Study &rarr;</a>
             <span class="project-card__expand-hint">Click to expand</span>
+          </div>
+        </div>
+
+        <!-- Project: VLM/LLM Serving & Fine-tuning -->
+        <div class="card project-card pro-card">
+          <div class="project-card__badge">Professional</div>
+          <h3 class="project-card__title">VLM/LLM Serving &amp; Fine-tuning</h3>
+          <p class="project-card__desc">Qwen-VL 2B/3B, Qwen3 4B and Cosmos 32B served on vLLM via OpenAI API with
+            LoRA/QLoRA adapters. ~2.5&ndash;3s per 100 concurrent images at ~25% GPU memory. Qwen-VL adapters
+            fine-tuned with Unsloth for attribute extraction and scene understanding.</p>
+          <div class="project-card__metrics">
+            <span class="project-card__metric">vLLM</span>
+            <span class="project-card__metric">Qwen-VL</span>
+            <span class="project-card__metric">LoRA / QLoRA</span>
+            <span class="project-card__metric">SigLIP / DINOv3</span>
+          </div>
+          <div class="project-card__footer">
+            <a href="case-studies.html#vlm" class="project-card__link">Case Study &rarr;</a>
           </div>
         </div>
 

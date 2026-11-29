@@ -7,17 +7,17 @@ const PROJECT_DATA = {
   sentinel: {
     index: 'Professional Project',
     title: 'Sentinel: Real-Time Traffic Monitoring Platform',
-    problem: '100+ simultaneous RTSP streams required real-time detection of traffic violations, vehicle classification, ANPR, face recognition, and occupancy — all without frame-drop or alert delay at production scale.',
+    problem: '150 simultaneous RTSP streams required real-time detection of traffic violations, vehicle classification, ANPR, face recognition, and occupancy — all without frame-drop or alert delay at production scale.',
     approach: 'Built a distributed DeepStream + Triton pipeline decoupled via Kafka for event routing and Redis for low-latency state management. All models served at FP16/INT8 precision.',
     challenges: [
-      'Scaling to 100 concurrent streams without GPU memory overflow → multi-process DeepStream bins with stream mux optimization',
+      'Scaling to 150 concurrent streams without GPU memory overflow → multi-process DeepStream bins with stream mux optimization',
       'Low-latency event delivery across analytics modules → Kafka partitioning with per-stream consumer groups',
       'Model serving for 5+ tasks per stream → Triton dynamic batching with per-model concurrency controls',
       'Real-time face matching across non-overlapping views → FAISS-backed feature vector store',
     ],
     outcomes: [
-      { value: '100', label: 'RTSP Streams' },
-      { value: '30 FPS', label: 'Maintained' },
+      { value: '150', label: 'RTSP Streams' },
+      { value: '~20 FPS', label: 'Per Stream' },
       { value: '5+', label: 'Analytics Modules' },
       { value: '<500ms', label: 'Alert Latency' },
     ],
