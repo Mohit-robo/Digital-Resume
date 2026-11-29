@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohit Gaikwad | Case Studies</title>
-  <meta name="description" content="Technical case studies highlighting real-world computer vision implementations by Mohit Gaikwad.">
+  <meta name="description" content="Technical case studies highlighting real-world computer vision and VLM/LLM implementations by Mohit Gaikwad.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://mohit-robo.github.io/Digital-Resume/case-studies.html">
   <meta property="og:type" content="website">
@@ -54,7 +54,7 @@
   <main>
     <header class="cs-header container reveal">
       <h1 class="cs-header__title">Case Studies</h1>
-      <p class="cs-header__sub">Deep technical proof of production deployments across industrial inspection and video analytics.</p>
+      <p class="cs-header__sub">Deep technical proof of production deployments across video analytics, industrial inspection and VLM/LLM serving.</p>
     </header>
 
     <div class="container cs-layout">
@@ -73,7 +73,7 @@
 
           <div class="cs__block">
             <div class="cs__block-label">Approach</div>
-            <p>Built a distributed streaming pipeline using NVIDIA DeepStream as the primary GPU accelerated inference backbone, decoupled via Kafka for event routing and Redis for low-latency state management. Triton Inference Server handled model serving at FP16/INT8 precision for all concurrent models.</p>
+            <p>Built a distributed streaming pipeline across Jetson and Triton GPU servers using NVIDIA DeepStream as the primary GPU accelerated inference backbone, decoupled via Kafka for event routing and Redis for low-latency state management. Triton Inference Server handled model serving at FP16/INT8 precision for all concurrent models. Conditional routing logic with TensorRT-optimized models and Redis-based queues keeps work inside strict latency budgets, and visual RAG lets a VLM verify uncertain detections.</p>
           </div>
 
           <div class="cs__block">
@@ -116,7 +116,8 @@
               <div class="outcome-card"><div class="outcome-card__value">150</div><div class="outcome-card__label">Live RTSP Streams</div></div>
               <div class="outcome-card"><div class="outcome-card__value">~20 FPS</div><div class="outcome-card__label">Per Stream</div></div>
               <div class="outcome-card"><div class="outcome-card__value">5+</div><div class="outcome-card__label">Parallel Analytics Modules</div></div>
-              <div class="outcome-card"><div class="outcome-card__value">&lt;500ms</div><div class="outcome-card__label">Alert Latency</div></div>
+              <div class="outcome-card"><!-- GUESS: <500ms alert latency and "5+ modules" are pre-existing site claims, not in the resumes; confirm or remove -->
+              <div class="outcome-card__value">&lt;500ms</div><div class="outcome-card__label">Alert Latency</div></div>
             </div>
           </div>
         </article>
@@ -332,6 +333,54 @@
           </div>
         </article>
 
+        <!-- CASE STUDY 4: VLM/LLM SERVING -->
+        <article id="vlm" class="case-study reveal">
+          <div class="cs__index">Case Study 04</div>
+          <h2 class="cs__title">VLM/LLM Serving &amp; Fine-tuning (vLLM, Qwen-VL)</h2>
+
+          <div class="cs__block">
+            <div class="cs__block-label">Problem</div>
+            <p>Scene-understanding and attribute-extraction workloads needed VLMs and LLMs served next to vision pipelines on shared GPUs, handling many concurrent image requests within real latency budgets, without taking over the GPU from the rest of the stack.</p>
+          </div>
+
+          <div class="cs__block">
+            <div class="cs__block-label">Approach</div>
+            <p>Served Qwen-VL 2B/3B, Qwen3 4B and Cosmos 32B on vLLM behind an OpenAI-compatible API, with LoRA/QLoRA adapters. Fine-tuned Qwen-VL adapters with Unsloth for attribute extraction and scene understanding. Used SigLIP, CLIP and DINOv3 embeddings for retrieval and zero-shot classification, and visual RAG so a VLM can verify detections from the Sentinel pipeline.</p>
+          </div>
+
+          <div class="cs__block">
+            <div class="cs__block-label">Architecture</div>
+            <div class="cs__pipeline">
+              <div class="pipeline-steps">
+                <div class="pipeline-step"><div class="pipeline-step__box">Image / Stream Frames</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">SigLIP / DINOv3 Retrieval</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">vLLM (OpenAI API)</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">Qwen-VL + LoRA Adapter</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">Structured Attributes</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs__block">
+            <div class="cs__block-label">Challenges &amp; Solutions</div>
+            <div class="cs__challenges">
+              <div class="cs__challenge-item">Sharing a GPU with other workloads &rarr; vLLM capped at ~25% of GPU memory</div>
+              <div class="cs__challenge-item">Many concurrent image requests &rarr; batched concurrent serving through the OpenAI-compatible endpoint</div>
+              <div class="cs__challenge-item">Domain-specific attributes a base model misses &rarr; LoRA/QLoRA adapters trained with Unsloth</div>
+              <div class="cs__challenge-item">Moving from single frames to clip-level scene understanding (in progress)</div>
+            </div>
+          </div>
+
+          <div class="cs__block">
+            <div class="cs__block-label">Outcome</div>
+            <div class="cs__outcomes">
+              <div class="outcome-card"><div class="outcome-card__value">2.5&ndash;3s</div><div class="outcome-card__label">Per 100 Concurrent Images</div></div>
+              <div class="outcome-card"><div class="outcome-card__value">~25%</div><div class="outcome-card__label">GPU Memory Cap</div></div>
+              <div class="outcome-card"><div class="outcome-card__value">4</div><div class="outcome-card__label">Models Served (Qwen-VL 2B/3B, Qwen3 4B, Cosmos 32B)</div></div>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <!-- SIDEBAR TOC -->
@@ -342,6 +391,7 @@
           <a href="#bottle" class="cs-toc__link">High-Speed Bottle Inspection</a>
           <a href="#reid" class="cs-toc__link">Multi-Camera Drive-Thru ReID</a>
           <a href="#watch" class="cs-toc__link">Wrist-Watch Defect Detection</a>
+          <a href="#vlm" class="cs-toc__link">VLM/LLM Serving &amp; Fine-tuning</a>
         </div>
       </aside>
     </div>
