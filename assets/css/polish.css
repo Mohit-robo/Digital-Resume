@@ -210,8 +210,6 @@ p, li, .project-card__desc { text-wrap: pretty; }
   .hero__ctas { flex-direction: column; align-items: stretch; }
   .projects__grid { grid-template-columns: 1fr; }
   .projects__grid > .project-card, .projects__grid > .personal-card, .projects__grid > .personal-card--lead, .projects__grid > .personal-card--wide { grid-column: 1 / -1; }
-.projects__grid > .personal-card--wide { grid-column: 1 / -1; }
-@media (min-width: 901px) { .personal-card--wide .project-card__video { max-width: 860px; margin-inline: auto; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
