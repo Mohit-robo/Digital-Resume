@@ -231,10 +231,9 @@
 }
 
 /* Main layout with sidebar */
-.cs-layout > :first-child { max-width: 880px; }
 .cs-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: 1fr 220px;
   gap: 4rem;
   align-items: start;
   padding-top: 2rem;

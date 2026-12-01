@@ -8,6 +8,8 @@ Editorial layout after the Claude DESIGN.md published on getdesign.md (getdesign
   with a hairline `#e1e1df`, ink `#0a0a0a`, body `#363738`, muted `#66686b`. Gray for text accents `#4a4d52`.
   Metallic sheen comes from two gradients, `--metal` (number accents, the active contents marker) and
   `--metal-dark` (the contact band and "Currently exploring"). Primary buttons are black with a soft top highlight.
+  Colour is used only where it signals a state: a green LED on "Coming soon" and "Open to Opportunities",
+  red/amber/green window controls on the pipeline windows, green for success.
 - **Type:** display in Source Serif 4 (self-hosted, OFL) at weight 400 with negative tracking; body in Hanken Grotesk.
   The Claude spec names proprietary faces; these are the open stand-ins.
 - **Blocks before shadows:** cards are gray blocks with a hairline; a shadow appears only on hover.
@@ -79,7 +81,5 @@ the HTML reads the same with JS off, and reduced motion gets the final, still st
 | Agent steps | Professional Timeline | `data-fx="agent-steps"` on `.timeline` | Roles run oldest to newest as pending, running, done with a live log of their bullets; the current role stays running. Nothing is hidden. |
 | Contact popup | Every "Get in Touch" / mailto link | `data-contact="picker"`, `"compose"`, `"whatsapp"`, `"linkedin"` or `"none"` | Picker (Email, WhatsApp, LinkedIn to write; GitHub, Medium, Resume to look around), then one editable draft with a channel switch. Email opens Gmail compose (mail app on phones), WhatsApp opens wa.me with the text filled in, LinkedIn copies the text and opens the profile. No form service. Links keep real hrefs for no-JS and modifier-clicks. |
 
-| Contents panel | Every page | built by `assets/js/fx/toc.js` | Docked on the left from 1240px, a "Contents" drawer below. Lists every page and its sections; marks the section in view. |
-| Clip card | Project videos | `.project-card__video` with a Drive iframe | After KokonutUI Clip Trimmer without the trim handles: poster from Drive's thumbnail, play button, filmstrip. Play swaps in the Drive player. |
 
 The hero has no animated scene; motion is limited to the effects above.
