@@ -1,16 +1,17 @@
 # Design rules for this site
 
 ## Direction (current)
-Warm editorial, after the Claude DESIGN.md published on getdesign.md (getdesign.md/claude/design-md), applied in
+Editorial layout after the Claude DESIGN.md published on getdesign.md (getdesign.md/claude/design-md), applied in
 `assets/css/theme.css`, which loads after `polish.css` and `fx.css` on every page.
 
-- **Colour:** cream canvas `#faf9f5`, cream cards `#f5f0e8` / `#efe9de` with a warm hairline `#e6dfd8`,
-  ink `#141413`, body `#3d3d3a`, muted `#6c6a64`. Coral `#cc785c` for accents; filled coral uses `#b35f45`
-  so white text keeps 4.5:1. Teal `#5db8a6` for success. Dark surfaces `#181715` / `#252320`.
+- **Colour:** black, white and metallic gray. Canvas `#f7f7f6`, white surfaces, gray cards `#f1f1f0` / `#ececeb`
+  with a hairline `#e1e1df`, ink `#0a0a0a`, body `#363738`, muted `#66686b`. Gray for text accents `#4a4d52`.
+  Metallic sheen comes from two gradients, `--metal` (number accents, the active contents marker) and
+  `--metal-dark` (the contact band and "Currently exploring"). Primary buttons are black with a soft top highlight.
 - **Type:** display in Source Serif 4 (self-hosted, OFL) at weight 400 with negative tracking; body in Hanken Grotesk.
   The Claude spec names proprietary faces; these are the open stand-ins.
-- **Blocks before shadows:** cards are colour blocks with a hairline; a shadow appears only on hover.
-  Coral primary buttons, cream secondary buttons with a hairline, a coral callout band for contact,
+- **Blocks before shadows:** cards are gray blocks with a hairline; a shadow appears only on hover.
+  Black primary buttons, white secondary buttons with a hairline, a brushed-black callout band for contact,
   a dark footer, dark "window" cards for pipelines on the Expertise page.
 - Do not use Anthropic's logo, spike mark or wordmark.
 
@@ -56,13 +57,13 @@ transcript was not available). Base rules live in `assets/css/polish.css`; colou
 ## Home page structure
 Hero (name, role, one line, buttons, Ball Knowledge "coming soon", three numbers), then About: one short lead
 paragraph and five numbered work items written from the résumé, each naming where it was done and its measured
-result. No callout cards. Then the timeline, projects and the coral contact band.
+result. No callout cards. Then the timeline, projects and the brushed-black contact band.
 
 ## Expertise page structure
 Serif header with four résumé numbers, then on-this-page links. Platforms (Optivity, Sentinel): summary beside a
 dark window that lists the workflow or pipeline, then numbered feature cards. Skills and tools as cards with a
 one-line purpose and tags (Computer Vision first, full width, dark). Progression as a horizontal rail with the
-current step in coral, then a coral "Currently exploring" band. Keep platform copy to what the products do.
+current step marked, then a brushed-black "Currently exploring" band. Keep platform copy to what the products do.
 
 ## Motion effects (assets/js/fx/, assets/css/fx.css)
 Ported from KokonutUI component behaviour into plain ES modules, loaded by `assets/js/fx/main.js` on every page.
@@ -77,5 +78,8 @@ the HTML reads the same with JS off, and reduced motion gets the final, still st
 | Morph | Contact heading | `data-fx="morph" data-words="a|b"` | Shared letters travel, old ones fall, new ones land. |
 | Agent steps | Professional Timeline | `data-fx="agent-steps"` on `.timeline` | Roles run oldest to newest as pending, running, done with a live log of their bullets; the current role stays running. Nothing is hidden. |
 | Contact popup | Every "Get in Touch" / mailto link | `data-contact="picker"`, `"compose"`, `"whatsapp"`, `"linkedin"` or `"none"` | Picker (Email, WhatsApp, LinkedIn to write; GitHub, Medium, Resume to look around), then one editable draft with a channel switch. Email opens Gmail compose (mail app on phones), WhatsApp opens wa.me with the text filled in, LinkedIn copies the text and opens the profile. No form service. Links keep real hrefs for no-JS and modifier-clicks. |
+
+| Contents panel | Every page | built by `assets/js/fx/toc.js` | Docked on the left from 1240px, a "Contents" drawer below. Lists every page and its sections; marks the section in view. |
+| Clip card | Project videos | `.project-card__video` with a Drive iframe | After KokonutUI Clip Trimmer without the trim handles: poster from Drive's thumbnail, play button, filmstrip. Play swaps in the Drive player. |
 
 The hero has no animated scene; motion is limited to the effects above.

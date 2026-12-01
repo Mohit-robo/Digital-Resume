@@ -87,7 +87,7 @@ const PROJECT_DATA = {
     index: 'Personal Project',
     title: 'Optivity: Self-Hosted Computer Vision Platform',
     problem: 'Teams that cannot send data to the cloud still need a full computer vision workflow: labelling, dataset versioning, training, evaluation and deployment. Hosted tools assume cloud storage and per-image pricing.',
-    approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through an API and SDK modelled on the Roboflow workflow.',
+    approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through a REST API, a Python SDK and a CLI.',
     challenges: [
       'Running training on any machine → workers register and heartbeat, claim jobs with SELECT FOR UPDATE SKIP LOCKED, and publish checkpoints to S3 with sha256-verified caching',
       'Many architectures behind one UI → a model registry that describes each architecture, its task and its trainer, so D-FINE, ResNet and timm models share one flow',
@@ -119,25 +119,6 @@ const PROJECT_DATA = {
     ],
     tags: ['FAISS', 'Vector Search', 'Anomaly Detection', 'FastAPI', 'Edge AI'],
     caseStudyLink: 'https://github.com/Mohit-robo/OneAnomaly',
-    caseStudyLabel: 'GitHub Repo',
-  },
-  oneproductiq: {
-    index: 'Personal Project',
-    title: 'OneProductIQ',
-    problem: 'E-commerce search is keyword-only — users cannot find products by describing them in natural language or uploading reference images, leading to poor discovery and lost conversions.',
-    approach: 'Multimodal retrieval pipeline using Qwen3-VL for visual understanding, RAG for product context, and an agentic tool-calling layer to handle complex queries like "find me something similar to this but cheaper".',
-    challenges: [
-      'Multimodal query understanding (text + image) → Qwen3-VL for joint embedding and reasoning',
-      'Real-time product recommendations → pre-built vector index with incremental updates',
-      'Agent tool calling stability → structured output prompting with retry logic',
-    ],
-    outcomes: [
-      { value: 'VLM', label: 'Powered Search' },
-      { value: 'RAG', label: 'Product Context' },
-      { value: 'Agentic', label: 'Tool Calling' },
-    ],
-    tags: ['VLM', 'Qwen3-VL', 'RAG', 'Prompt Engineering', 'Multimodal', 'LangChain'],
-    caseStudyLink: 'https://github.com/Mohit-robo/OneProductIQ',
     caseStudyLabel: 'GitHub Repo',
   },
 };

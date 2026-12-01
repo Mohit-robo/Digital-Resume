@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="preload" href="assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#f7f7f6">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
   <meta property="og:description" content="Production computer vision systems: real-time video analytics, industrial inspection, edge deployment and a self-hosted CV platform.">
@@ -73,7 +73,15 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__content reveal">
+          <div class="hero__eyebrow">
           <div class="hero__badge">Open to Opportunities</div>
+          <a href="#ball-knowledge" class="now-building">
+            <span class="now-building__label">Now building</span>
+            <span class="now-building__name">Ball Knowledge</span>
+            <span class="soon-badge" data-fx="decode">Coming soon</span>
+            <span class="now-building__desc">AI that reads football from broadcast video</span>
+          </a>
+          </div>
           <h1 class="hero__name">Mohit Gaikwad</h1>
           <div class="hero__role">Senior AIML Engineer, <span data-fx="typewriter"
               data-phrases="computer vision and real-time AI systems|video analytics and multi-camera tracking|edge AI and TensorRT inference|VLM serving and fine-tuning">computer vision and real-time AI systems</span></div>
@@ -87,13 +95,6 @@
             <a href="assets/resume/Mohit-Gaikwad-Resume.pdf" class="btn btn--outline" download>Download Resume</a>
           </div>
 
-          <a href="#ball-knowledge" class="now-building">
-            <span class="now-building__label">Now building</span>
-            <span class="now-building__name">Ball Knowledge</span>
-            <span class="soon-badge" data-fx="decode">Coming soon</span>
-            <span class="now-building__desc">AI that reads football from broadcast video</span>
-          </a>
-
           <div class="hero__metrics">
             <div class="metric">
               <div class="metric__value">4<span>+</span></div>
@@ -102,10 +103,6 @@
             <div class="metric">
               <div class="metric__value">500<span>+</span></div>
               <div class="metric__label">Live Cameras</div>
-            </div>
-            <div class="metric">
-              <div class="metric__value">200<span>/min</span></div>
-              <div class="metric__label">High-Speed Insp.</div>
             </div>
           </div>
         </div>
@@ -171,16 +168,18 @@
               <h3 class="work-item__title">A self-hosted CV platform</h3>
               <span class="work-item__where">Optivity</span>
             </div>
-            <p>Multi-tenant platform for dataset versioning, training, benchmarking and inference through a REST API,
-              Python SDK and CLI. Detection, segmentation and classification pipelines, ONNX/OpenVINO export for edge
-              devices, and LangGraph agents with RAG in the backend.</p>
+            <p>Multi-tenant, self-hosted platform for dataset ingestion (COCO, YOLO, VOC), immutable dataset versions,
+              training, evaluation and benchmarking, through a REST API, Python SDK and CLI. D-FINE detection and
+              segmentation plus ResNet, Swin, ConvNeXt, EfficientNet and DINOv3 classifiers, trained on CPU workers or
+              remote NVIDIA GPU workers, with <strong>~16.7 ms per image</strong> on CPU through OpenVINO and dino.txt
+              zero-shot models.</p>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- TIMELINE SECTION -->
-    <section class="section container reveal">
+    <section id="timeline" class="section container reveal">
       <div class="section__header">
         <div class="section__label">02 / Experience</div>
         <h2 class="section__title">Professional Timeline</h2>
@@ -243,10 +242,20 @@
           </div>
           <div class="timeline__body">
             <div class="timeline__body-border">
+              <p class="timeline__group">Drive-Thru Wait-Time Analytics: Computer Vision for QSR Operations</p>
               <ul>
-                <li>Drive-thru analytics: Multi camera vehicle ReID across 500+ cameras, 20+ QSR locations</li>
-                <li>Reduced identity mismatch from 12&ndash;15% &rarr; 2&ndash;5%</li>
-                <li>Staff-assisted checkout detection system (&gt;20 checkouts/hour)</li>
+                <li>Designed and deployed a vehicle re-identification system for drive-thru analytics, capturing dwell time and wait patterns for operational intelligence.</li>
+                <li>Engineered and deployed a scalable multi-camera re-identification solution across 500+ live surveillance cameras and 20+ quick-service restaurant locations.</li>
+                <li>Reduced identity-matching error rates from 12&ndash;15% to 2&ndash;5% across diverse real-world conditions through custom multi-camera ReID logic, tracker integration, and iterative model retraining.</li>
+              </ul>
+              <p class="timeline__group">Staff-Assisted Checkout Detection System</p>
+              <ul>
+                <li>Built an end-to-end customer vs. staff differentiation system for retail checkout monitoring, differentiating customer-initiated vs. staff-assisted transactions.</li>
+                <li>Implemented ReID-based identity tracking with checkout threshold logic and an alerting pipeline for real-time analytics.</li>
+                <li>Deployed monitoring across customer-facing locations with &gt;20 checkouts/hour operational volume.</li>
+              </ul>
+              <p class="timeline__group">Also</p>
+              <ul>
                 <li>Zero-shot object detection &amp; classification</li>
                 <li>Automated training + evaluation pipelines (Docker, CI/CD, MongoDB, MLOps)</li>
                 <li>Multi-object tracking: BoTSort, ByteTrack, Hybrid Sort</li>
@@ -439,7 +448,7 @@
         </div>
 
         <!-- Project 6 -->
-        <div class="card project-card personal-card pro-card" data-modal="oneanomaly">
+        <div class="card project-card personal-card personal-card--wide pro-card" data-modal="oneanomaly">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneAnomaly</h3>
           <p class="project-card__desc">Hybrid cloud-edge anomaly detection software. FAISS vector search, Local
@@ -456,28 +465,6 @@
           </div>
           <div class="project-card__footer">
             <a href="https://github.com/Mohit-robo/OneAnomaly" target="_blank" rel="noopener noreferrer"
-              class="project-card__link">GitHub repo</a>
-          </div>
-        </div>
-
-        <!-- Project 7 -->
-        <div class="card project-card personal-card pro-card" data-modal="oneproductiq">
-          <div class="project-card__badge personal">Personal Project</div>
-          <h3 class="project-card__title">OneProductIQ</h3>
-          <p class="project-card__desc">AI-powered E-commerce platform using LLMs, VLMs, RAG, and agentic tool calling
-            for multimodal product search and recommendations.</p>
-          <div class="project-card__metrics">
-            <span class="project-card__metric">VLM</span>
-            <span class="project-card__metric">Qwen3-VL</span>
-            <span class="project-card__metric">Prompt Engineering</span>
-            <span class="project-card__metric">Multimodal</span>
-          </div>
-          <div class="project-card__video project-card__video--large">
-            <iframe loading="lazy" src="https://drive.google.com/file/d/1p_Q4UMxs6cwAH6eFBvM9XaSNTryGsFqA/preview" allow="autoplay"
-              allowfullscreen></iframe>
-          </div>
-          <div class="project-card__footer">
-            <a href="https://github.com/Mohit-robo/OneProductIQ" target="_blank" rel="noopener noreferrer"
               class="project-card__link">GitHub repo</a>
           </div>
         </div>
@@ -504,7 +491,7 @@
     </section>
 
     <!-- CONTACT CTA SECTION -->
-    <section class="section section--tight container reveal">
+    <section id="contact" class="section section--tight container reveal">
       <div class="contact-cta">
         <div class="contact-cta__label">04 / Contact</div>
         <h2 class="contact-cta__title">Let's Build <span class="contact-cta__morph" data-fx="morph"
