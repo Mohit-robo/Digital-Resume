@@ -26,8 +26,10 @@
   <link rel="stylesheet" href="assets/css/modals.css">
   <link rel="stylesheet" href="assets/css/polish.css">
   <link rel="stylesheet" href="assets/css/fx.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="preload" href="assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
-  <meta name="theme-color" content="#0D0F14">
+  <meta name="theme-color" content="#faf9f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
   <meta property="og:description" content="Production computer vision systems: real-time video analytics, industrial inspection, edge deployment and a self-hosted CV platform.">
@@ -107,58 +109,75 @@
             </div>
           </div>
         </div>
-
-        <div class="hero__visual reveal">
-          <figure class="vision">
-            <div class="vision__frame">
-              <canvas id="vision-canvas" role="img" aria-label="Simulated traffic scene with tracked vehicles, bounding boxes, class labels and track IDs"></canvas>
-            </div>
-            <figcaption>A simulated scene showing the kind of output the pipelines produce: boxes, classes, track IDs and trails. Not production footage.</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
     <!-- ABOUT SECTION -->
     <section id="about" class="section container reveal">
       <div class="section__header">
-        <div class="section__label">01 / Background</div>
         <h2 class="section__title">About Me</h2>
       </div>
-      <div class="about__grid">
-        <div class="about__text">
-          <p>Sr. AIML Engineer with 4+ years of production experience building, fine-tuning and serving vision, VLM and
-            LLM systems across video analytics, surveillance, industrial inspection, and robotics. Specialized in
-            end-to-end pipelines, from model optimization using TensorRT, Triton and DeepStream to edge deployment on
-            Jetson devices, and from LoRA/QLoRA fine-tuning to vLLM serving of Qwen-VL models. At Wobot.ai, built
-            multi-camera ReID systems covering 500+ live cameras across 20+ restaurant locations. At Griffyn Robotech,
-            run a 150-stream traffic platform at ~20 FPS, industrial inspection at 200 units per minute, and
-            VLM/LLM serving under real latency budgets. My work sits at the intersection of computer vision and
-            systems engineering, writing code that ships, stays stable, and solves real operational problems.</p>
+      <div class="about">
+        <div class="about__lead">
+          <p class="about__intro">I turn computer vision and VLM/LLM models into systems that run on live cameras and
+            production lines.</p>
+          <p>Sr. AIML Engineer with 4+ years of production experience. I cover the whole path: training and fine-tuning,
+            optimizing with TensorRT, ONNX and OpenVINO, serving with Triton, DeepStream and vLLM, and deploying to Jetson
+            edge devices or GPU servers under real latency budgets.</p>
+          <p class="about__meta">Pune, India, open to relocate &middot; B.E. Electrical Engineering &middot; German A2
+            (Goethe-Institut)</p>
         </div>
-        <div class="about__callouts">
-          <div class="about__callout">
-            <div class="about__callout-label">Focus Area</div>
-            <div class="about__callout-value">Vision Systems Engineering</div>
-          </div>
-          <div class="about__callout">
-            <div class="about__callout-label">Deployment</div>
-            <div class="about__callout-value">Edge &amp; Hybrid Cloud</div>
-          </div>
-          <div class="about__callout">
-            <div class="about__callout-label">Location</div>
-            <div class="about__callout-value">Remote / India</div>
-          </div>
-          <a href="#ball-knowledge" class="about__callout about__callout--now">
-            <div class="about__callout-label">Now building</div>
-            <div class="about__callout-value">Ball Knowledge <span class="soon-badge" data-fx="decode">Coming soon</span></div>
-            <div class="about__callout-note">Game state, 3D offside lines and foul contact from broadcast football.</div>
-          </a>
-        </div>
+
+        <ol class="about__work">
+          <li class="work-item">
+            <div class="work-item__head">
+              <h3 class="work-item__title">Real-time traffic surveillance</h3>
+              <span class="work-item__where">Griffyn Robotech &middot; Sentinel</span>
+            </div>
+            <p><strong>150 RTSP camera streams at ~20 FPS</strong> across distributed Jetson and Triton GPU servers with
+              DeepStream. Real-time ANPR with conditional routing through TensorRT models and Redis queues, Kafka event
+              streaming, and visual RAG so a VLM can verify detections.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-item__head">
+              <h3 class="work-item__title">VLM and LLM serving</h3>
+              <span class="work-item__where">Griffyn Robotech</span>
+            </div>
+            <p>Qwen-VL 2B/3B, Qwen3 4B and Cosmos 32B on vLLM behind an OpenAI-compatible API, with LoRA/QLoRA adapters.
+              <strong>100 concurrent images in 2.5&ndash;3 s</strong> with vLLM capped at ~25% of GPU memory. Adapters
+              fine-tuned with Unsloth for attribute extraction and scene understanding; SigLIP, CLIP and DINOv3 for
+              retrieval and zero-shot classification.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-item__head">
+              <h3 class="work-item__title">Industrial inspection</h3>
+              <span class="work-item__where">Griffyn Robotech</span>
+            </div>
+            <p>Bottle inspection at <strong>200 bottles/min</strong> on Jetson Xavier with TensorRT and visual RAG (FAISS):
+              &gt;95% accuracy, &lt;1.5% false acceptance, 180&ndash;200 ms latency and ~90% less manual inspection.
+              Wrist-watch case inspection with synchronized dual cameras, <strong>30 s to 8 s per unit</strong>.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-item__head">
+              <h3 class="work-item__title">Multi-camera re-identification</h3>
+              <span class="work-item__where">Wobot.ai</span>
+            </div>
+            <p>Vehicle ReID for drive-thru wait-time analytics across <strong>500+ live cameras at 20+ restaurants</strong>,
+              cutting identity-matching errors from 12&ndash;15% to 2&ndash;5%. Also a staff-assisted checkout detection
+              system for retail stores handling more than 20 checkouts an hour.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-item__head">
+              <h3 class="work-item__title">A self-hosted CV platform</h3>
+              <span class="work-item__where">Optivity</span>
+            </div>
+            <p>Multi-tenant platform for dataset versioning, training, benchmarking and inference through a REST API,
+              Python SDK and CLI. Detection, segmentation and classification pipelines, ONNX/OpenVINO export for edge
+              devices, and LangGraph agents with RAG in the backend.</p>
+          </li>
+        </ol>
       </div>
     </section>
-
-    </div>
 
     <!-- TIMELINE SECTION -->
     <section class="section container reveal">
@@ -484,44 +503,20 @@
       </div>
     </section>
 
-    <!-- GITHUB ACTIVITY SECTION -->
-    <section id="activity" class="section container reveal">
-      <div class="section__header">
-        <h2 class="section__title">GitHub Activity</h2>
-        <p class="section__subtitle">Contributions over the last year, public and private, synced daily from
-          <a href="https://github.com/Mohit-robo" target="_blank" rel="noopener noreferrer">github.com/Mohit-robo</a>.</p>
-      </div>
-      <div class="card terrain" data-fx="activity-terrain" data-src="assets/data/contributions.json">
-        <div class="terrain__top">
-          <p class="terrain__count"><span class="terrain__total" data-terrain-total></span> contributions in the last year</p>
-          <button type="button" class="terrain__toggle" aria-pressed="false">Flat</button>
-        </div>
-        <div class="terrain__stage">
-          <canvas role="img" aria-label="GitHub contributions for the last year, drawn as a 3D terrain"></canvas>
-          <div class="terrain__tip" hidden></div>
-        </div>
-        <div class="terrain__foot">
-          <span class="terrain__hint">Drag to turn</span>
-          <span class="terrain__legend" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
-        </div>
-        <p class="fx-sr" data-terrain-summary></p>
-        <p class="terrain__fallback">See the full contribution graph on
-          <a href="https://github.com/Mohit-robo" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-      </div>
-    </section>
-
     <!-- CONTACT CTA SECTION -->
     <section class="section section--tight container reveal">
       <div class="contact-cta">
         <div class="contact-cta__label">04 / Contact</div>
         <h2 class="contact-cta__title">Let's Build <span class="contact-cta__morph" data-fx="morph"
-            data-words="Something Together|Vision Systems|Edge AI|VLM Products">Something Together</span></h2>
+            data-words="Something Together|Vision Systems|Edge AI|Surveillance Systems">Something Together</span></h2>
         <p class="contact-cta__sub">Available for full-time roles, contract projects, and technical collaborations in
           computer vision and AI systems engineering.</p>
         <div class="contact-cta__actions">
-          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary" data-contact="compose">Send email</a>
+          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary" data-contact="compose">Write an email</a>
+          <a href="https://wa.me/917709640685" target="_blank" rel="noopener noreferrer" class="btn btn--outline"
+            data-contact="whatsapp">WhatsApp</a>
           <a href="https://www.linkedin.com/in/mohit-gaikwad-688479193/" target="_blank" rel="noopener noreferrer"
-            class="btn btn--outline">LinkedIn</a>
+            class="btn btn--outline" data-contact="linkedin">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -581,7 +576,6 @@
   </div>
 
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/vision.js"></script>
   <script src="assets/js/modals.js"></script>
   <script type="module" src="assets/js/fx/main.js"></script>
 </body>

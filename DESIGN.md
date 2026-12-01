@@ -1,23 +1,23 @@
 # Design rules for this site
 
 ## Direction (current)
-Light, neutral and plain, in the style of a clean product page: off-white paper, hairline white surfaces,
-black primary buttons, a floating pill navigation bar and a dotted-grid hero. One sans family
-(Hanken Grotesk, self-hosted) carries headings and text. The one memorable element is the detection scene in
-the hero, drawn the way a detector overlay is drawn (boxes, classes, track IDs, trails), flat and 2D.
-Computer-vision vocabulary appears only where it is true to the work: the hero scene and viewfinder corners on video frames.
+Warm editorial, after the Claude DESIGN.md published on getdesign.md (getdesign.md/claude/design-md), applied in
+`assets/css/theme.css`, which loads after `polish.css` and `fx.css` on every page.
 
-Font note: Claude's own typefaces are proprietary and not licensed for reuse, so Hanken Grotesk is the nearest open match.
-Change `--font-display` and `--font-body` in `assets/css/style.css` to swap it.
-
-Source for the direction: the frontend-design skill from `anthropics/claude-plugins-official` (read from its repo)
-and the owner's reference screenshot. Avoid its list of generated-page tells: cream and terracotta, dark with one acid accent,
-identical rounded cards, tracked all-caps labels, mono labels, one accented word in a headline, arrows on links.
+- **Colour:** cream canvas `#faf9f5`, cream cards `#f5f0e8` / `#efe9de` with a warm hairline `#e6dfd8`,
+  ink `#141413`, body `#3d3d3a`, muted `#6c6a64`. Coral `#cc785c` for accents; filled coral uses `#b35f45`
+  so white text keeps 4.5:1. Teal `#5db8a6` for success. Dark surfaces `#181715` / `#252320`.
+- **Type:** display in Source Serif 4 (self-hosted, OFL) at weight 400 with negative tracking; body in Hanken Grotesk.
+  The Claude spec names proprietary faces; these are the open stand-ins.
+- **Blocks before shadows:** cards are colour blocks with a hairline; a shadow appears only on hover.
+  Coral primary buttons, cream secondary buttons with a hairline, a coral callout band for contact,
+  a dark footer, dark "window" cards for pipelines on the Expertise page.
+- Do not use Anthropic's logo, spike mark or wordmark.
 
 Rules for anyone (or any coding agent) editing this portfolio. They combine three sources:
 Impeccable's craft floor, the Watermelon "make interfaces feel better" details, and the
 résumé rules from Jeff Su's "Write a Killer Résumé in the AI Era" (chapter titles only; the
-transcript was not available). Everything lives in `assets/css/polish.css` unless noted.
+transcript was not available). Base rules live in `assets/css/polish.css`; colours and type in `assets/css/theme.css`.
 
 ## Résumé rules (the site is a résumé first)
 1. **Readable by machines.** All content is real text in the HTML. It must be visible with JavaScript off
@@ -31,10 +31,10 @@ transcript was not available). Everything lives in `assets/css/polish.css` unles
 5. **Prove AI skills.** Show LLM/VLM serving, RAG and agent work as shipped projects, not interest tags.
 
 ## Craft floor (from Impeccable)
-- No eyebrows or section numbers above headings. No identical icon-and-text card grids, no nested cards.
+- No tracked all-caps eyebrows; a short sentence-case kicker is fine. No identical icon-and-text card grids, no nested cards.
 - No gradient text, decorative glow or blur, hard offset shadows, or side-stripe borders.
 - One elevation system: layered soft shadows, not border plus shadow.
-- Mono is only for measurement overlays inside the vision canvas. Labels are sentence case, never tracked all-caps.
+- Mono is only for the pipeline windows on the Expertise page. Labels are sentence case, never tracked all-caps.
 - Body measure 65-75ch, balanced headings, contrast at least 4.5:1 for body text.
 - Every control has hover, active, focus-visible and disabled states. Theme selection and focus rings.
 - One authored motion moment (staggered reveal plus metric count-up). Exponential ease-out. Respect reduced motion.
@@ -53,10 +53,16 @@ transcript was not available). Everything lives in `assets/css/polish.css` unles
   At 900px small personal cards span 3; at 600px everything is one column.
 - Check at 390, 768 and 1280px: no horizontal scroll, no cropped text.
 
+## Home page structure
+Hero (name, role, one line, buttons, Ball Knowledge "coming soon", three numbers), then About: one short lead
+paragraph and five numbered work items written from the résumé, each naming where it was done and its measured
+result. No callout cards. Then the timeline, projects and the coral contact band.
+
 ## Expertise page structure
-Platforms first (Optivity, Sentinel: a short summary on the left, a plain feature list on the right, no card grid),
-then Skills and tools in two columns, then progression. Numbering appears only on the Optivity workflow and the
-progression timeline, where order is real. Keep platform copy to what the products do, taken from the owner's own demos.
+Serif header with four résumé numbers, then on-this-page links. Platforms (Optivity, Sentinel): summary beside a
+dark window that lists the workflow or pipeline, then numbered feature cards. Skills and tools as cards with a
+one-line purpose and tags (Computer Vision first, full width, dark). Progression as a horizontal rail with the
+current step in coral, then a coral "Currently exploring" band. Keep platform copy to what the products do.
 
 ## Motion effects (assets/js/fx/, assets/css/fx.css)
 Ported from KokonutUI component behaviour into plain ES modules, loaded by `assets/js/fx/main.js` on every page.
@@ -70,7 +76,6 @@ the HTML reads the same with JS off, and reduced motion gets the final, still st
 | Decode | "Coming soon" badges | `data-fx="decode"` | Letters scramble and lock left to right, once, on first view. |
 | Morph | Contact heading | `data-fx="morph" data-words="a|b"` | Shared letters travel, old ones fall, new ones land. |
 | Agent steps | Professional Timeline | `data-fx="agent-steps"` on `.timeline` | Roles run oldest to newest as pending, running, done with a live log of their bullets; the current role stays running. Nothing is hidden. |
-| Activity terrain | GitHub Activity section | `data-fx="activity-terrain"` | Reads `assets/data/contributions.json` (daily GitHub Action). Drag to turn, Flat toggle. Phones show the last 26 weeks. |
-| Contact popup | Every "Get in Touch" / mailto link | `data-contact="picker"`, `"compose"` or `"none"` | Platform picker, then an editable draft that opens in Gmail (mail app on phones). No form service. The links stay mailto for no-JS and modifier-clicks. |
+| Contact popup | Every "Get in Touch" / mailto link | `data-contact="picker"`, `"compose"`, `"whatsapp"`, `"linkedin"` or `"none"` | Picker (Email, WhatsApp, LinkedIn to write; GitHub, Medium, Resume to look around), then one editable draft with a channel switch. Email opens Gmail compose (mail app on phones), WhatsApp opens wa.me with the text filled in, LinkedIn copies the text and opens the profile. No form service. Links keep real hrefs for no-JS and modifier-clicks. |
 
-Keep the buttons' look unchanged; the popup only changes what a click does.
+The hero has no animated scene; motion is limited to the effects above.
