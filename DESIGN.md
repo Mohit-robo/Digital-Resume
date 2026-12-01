@@ -57,3 +57,20 @@ transcript was not available). Everything lives in `assets/css/polish.css` unles
 Platforms first (Optivity, Sentinel: a short summary on the left, a plain feature list on the right, no card grid),
 then Skills and tools in two columns, then progression. Numbering appears only on the Optivity workflow and the
 progression timeline, where order is real. Keep platform copy to what the products do, taken from the owner's own demos.
+
+## Motion effects (assets/js/fx/, assets/css/fx.css)
+Ported from KokonutUI component behaviour into plain ES modules, loaded by `assets/js/fx/main.js` on every page.
+Each effect acts only on elements with a matching `data-fx` attribute, and each one is progressive enhancement:
+the HTML reads the same with JS off, and reduced motion gets the final, still state.
+
+| Effect | Where | Attribute | Notes |
+| --- | --- | --- | --- |
+| Dot field | Intro + About | `data-fx="dot-field"` on the wrapper | Canvas halftone, seed 7. Pointer leaves a wake, click/tap sends a shockwave. Draws only while moving, pauses off screen. Without JS the CSS dotted grid stays. |
+| Typewriter | Hero role line | `data-fx="typewriter" data-phrases="a|b"` | Typos and corrections, backspace or select-to-delete, caret blinks only when idle. Phrases must be true to the résumé. |
+| Decode | "Coming soon" badges | `data-fx="decode"` | Letters scramble and lock left to right, once, on first view. |
+| Morph | Contact heading | `data-fx="morph" data-words="a|b"` | Shared letters travel, old ones fall, new ones land. |
+| Agent steps | Professional Timeline | `data-fx="agent-steps"` on `.timeline` | Roles run oldest to newest as pending, running, done with a live log of their bullets; the current role stays running. Nothing is hidden. |
+| Activity terrain | GitHub Activity section | `data-fx="activity-terrain"` | Reads `assets/data/contributions.json` (daily GitHub Action). Drag to turn, Flat toggle. Phones show the last 26 weeks. |
+| Contact popup | Every "Get in Touch" / mailto link | `data-contact="picker"`, `"compose"` or `"none"` | Platform picker, then an editable draft that opens in Gmail (mail app on phones). No form service. The links stay mailto for no-JS and modifier-clicks. |
+
+Keep the buttons' look unchanged; the popup only changes what a click does.
