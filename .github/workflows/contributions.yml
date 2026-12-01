@@ -33,7 +33,8 @@ jobs:
       - name: Commit if changed
         run: |
           # updatedAt changes every run, so compare the counts only.
-          if git diff --quiet -- assets/data/contributions.json; then exit 0; fi
+          # git diff ignores a file that is not tracked yet, so ask git status instead.
+          if [ -z "$(git status --porcelain -- assets/data/contributions.json)" ]; then exit 0; fi
           if git show HEAD:assets/data/contributions.json >/tmp/old.json 2>/dev/null \
             && python3 -c "import json,sys; a=json.load(open('/tmp/old.json')); b=json.load(open('assets/data/contributions.json')); sys.exit(0 if (a['days'],a['endDate'])==(b['days'],b['endDate']) else 1)"; then
             git checkout -- assets/data/contributions.json
