@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/modals.css">
   <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
   <script>document.documentElement.classList.add('js');</script>
   <meta name="theme-color" content="#0D0F14">
   <meta property="og:type" content="website">
@@ -63,22 +64,33 @@
   </div>
 
   <main>
+    <!-- INTRO + ABOUT share one interactive dot field (assets/js/fx/dot-field.js) -->
+    <div class="fx-field" data-fx="dot-field">
+
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__content reveal">
           <div class="hero__badge">Open to Opportunities</div>
           <h1 class="hero__name">Mohit Gaikwad</h1>
-          <div class="hero__role">Senior AIML Engineer, computer vision and real-time AI systems</div>
+          <div class="hero__role">Senior AIML Engineer, <span data-fx="typewriter"
+              data-phrases="computer vision and real-time AI systems|video analytics and multi-camera tracking|edge AI and TensorRT inference|VLM serving and fine-tuning">computer vision and real-time AI systems</span></div>
           <p class="hero__tagline">
             Building production-grade computer vision and VLM/LLM serving systems for surveillance, industrial
             inspection, and real-time analytics.
           </p>
           <div class="hero__ctas">
             <a href="#projects" class="btn btn--outline">Explore Projects</a>
-            <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary">Get in Touch</a>
+            <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary" data-contact="picker">Get in Touch</a>
             <a href="assets/resume/Mohit-Gaikwad-Resume.pdf" class="btn btn--outline" download>Download Resume</a>
           </div>
+
+          <a href="#ball-knowledge" class="now-building">
+            <span class="now-building__label">Now building</span>
+            <span class="now-building__name">Ball Knowledge</span>
+            <span class="soon-badge" data-fx="decode">Coming soon</span>
+            <span class="now-building__desc">AI that reads football from broadcast video</span>
+          </a>
 
           <div class="hero__metrics">
             <div class="metric">
@@ -137,9 +149,16 @@
             <div class="about__callout-label">Location</div>
             <div class="about__callout-value">Remote / India</div>
           </div>
+          <a href="#ball-knowledge" class="about__callout about__callout--now">
+            <div class="about__callout-label">Now building</div>
+            <div class="about__callout-value">Ball Knowledge <span class="soon-badge" data-fx="decode">Coming soon</span></div>
+            <div class="about__callout-note">Game state, 3D offside lines and foul contact from broadcast football.</div>
+          </a>
         </div>
       </div>
     </section>
+
+    </div>
 
     <!-- TIMELINE SECTION -->
     <section class="section container reveal">
@@ -150,7 +169,7 @@
           production deployments.</p>
       </div>
 
-      <div class="timeline">
+      <div class="timeline" data-fx="agent-steps">
 
         <!-- Node 4 (Current) -->
         <div class="timeline__node open">
@@ -445,8 +464,8 @@
         </div>
 
         <!-- Project 8 -->
-        <div class="card project-card personal-card personal-card--wide">
-          <div class="project-card__badge personal">Personal Project &middot; In progress</div>
+        <div class="card project-card personal-card personal-card--wide" id="ball-knowledge">
+          <div class="project-card__badge personal">Personal Project <span class="soon-badge" data-fx="decode">Coming soon</span></div>
           <h3 class="project-card__title">Ball Knowledge</h3>
           <p class="project-card__desc">Teaching AI to read football from broadcast video: game state recognition,
             3D VAR with body-aware offside lines, and measured contact for foul analysis.</p>
@@ -457,7 +476,7 @@
             <span class="project-card__metric">Foul Contact</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/1DXwG6mEMAXJkPBN6xH5XEEhv0PpZMRV6/preview" title="Ball Knowledge demo"
+            <iframe src="https://drive.google.com/file/d/1DXwG6mEMAXJkPBN6xH5XEEhv0PpZMRV6/preview" title="Ball Knowledge teaser, coming soon"
               loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
         </div>
@@ -465,15 +484,42 @@
       </div>
     </section>
 
+    <!-- GITHUB ACTIVITY SECTION -->
+    <section id="activity" class="section container reveal">
+      <div class="section__header">
+        <h2 class="section__title">GitHub Activity</h2>
+        <p class="section__subtitle">Contributions over the last year, public and private, synced daily from
+          <a href="https://github.com/Mohit-robo" target="_blank" rel="noopener noreferrer">github.com/Mohit-robo</a>.</p>
+      </div>
+      <div class="card terrain" data-fx="activity-terrain" data-src="assets/data/contributions.json">
+        <div class="terrain__top">
+          <p class="terrain__count"><span class="terrain__total" data-terrain-total></span> contributions in the last year</p>
+          <button type="button" class="terrain__toggle" aria-pressed="false">Flat</button>
+        </div>
+        <div class="terrain__stage">
+          <canvas role="img" aria-label="GitHub contributions for the last year, drawn as a 3D terrain"></canvas>
+          <div class="terrain__tip" hidden></div>
+        </div>
+        <div class="terrain__foot">
+          <span class="terrain__hint">Drag to turn</span>
+          <span class="terrain__legend" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+        </div>
+        <p class="fx-sr" data-terrain-summary></p>
+        <p class="terrain__fallback">See the full contribution graph on
+          <a href="https://github.com/Mohit-robo" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </div>
+    </section>
+
     <!-- CONTACT CTA SECTION -->
     <section class="section section--tight container reveal">
       <div class="contact-cta">
         <div class="contact-cta__label">04 / Contact</div>
-        <h2 class="contact-cta__title">Let's Build Something Together</h2>
+        <h2 class="contact-cta__title">Let's Build <span class="contact-cta__morph" data-fx="morph"
+            data-words="Something Together|Vision Systems|Edge AI|VLM Products">Something Together</span></h2>
         <p class="contact-cta__sub">Available for full-time roles, contract projects, and technical collaborations in
           computer vision and AI systems engineering.</p>
         <div class="contact-cta__actions">
-          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary">Send email</a>
+          <a href="mailto:mohitgaikwad2804@gmail.com" class="btn btn--primary" data-contact="compose">Send email</a>
           <a href="https://www.linkedin.com/in/mohit-gaikwad-688479193/" target="_blank" rel="noopener noreferrer"
             class="btn btn--outline">LinkedIn</a>
         </div>
@@ -537,6 +583,7 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/vision.js"></script>
   <script src="assets/js/modals.js"></script>
+  <script type="module" src="assets/js/fx/main.js"></script>
 </body>
 
 </html>
