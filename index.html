@@ -104,6 +104,10 @@
               <div class="metric__value">500<span>+</span></div>
               <div class="metric__label">Live Cameras</div>
             </div>
+            <div class="metric">
+              <div class="metric__value">20<span>+</span></div>
+              <div class="metric__label">AI Use Cases Deployed</div>
+            </div>
           </div>
         </div>
       </div>
@@ -178,6 +182,8 @@
       </div>
     </section>
 
+    </div><!-- /fx-field -->
+
     <!-- TIMELINE SECTION -->
     <section id="timeline" class="section container reveal">
       <div class="section__header">
@@ -189,14 +195,14 @@
 
       <div class="timeline" data-fx="agent-steps">
 
-        <!-- Node 4 (Current) -->
+        <!-- Current -->
         <div class="timeline__node open">
           <div class="timeline__dot"></div>
           <div class="timeline__header">
             <div class="timeline__meta">
               <span class="timeline__date">Nov 2024 &mdash; Present &middot; Griffyn Robotech</span>
               <span class="timeline__title">Sr. AIML Engineer</span>
-              <span class="timeline__subtitle">Video Analytics, Industrial Inspection and VLM/LLM Systems</span>
+              <span class="timeline__subtitle">Traffic Surveillance, VLM/LLM Serving, Platforms and Industrial Inspection</span>
             </div>
             <div class="timeline__chevron">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -207,30 +213,41 @@
           </div>
           <div class="timeline__body">
             <div class="timeline__body-border">
+              <p class="timeline__group">Sentinel: Traffic Monitoring System</p>
               <ul>
-                <li>Sentinel: 150 RTSP stream traffic platform at ~20 FPS (DeepStream + Triton + Redis + Kafka) with
-                  face recognition, ANPR, vehicle classification, occupancy detection and Traffic Signal Violations,
-                  plus visual RAG for VLM verification</li>
-                <li>Serve VLMs/LLMs on vLLM via OpenAI API (Qwen-VL 2B/3B, Qwen3 4B, Cosmos 32B) with LoRA/QLoRA
-                  adapters; ~2.5&ndash;3s per 100 concurrent images at ~25% GPU memory</li>
-                <li>Fine-tuned Qwen-VL adapters (LoRA/QLoRA, Unsloth) for attribute extraction and scene understanding;
-                  SigLIP, CLIP and DINOv3 embeddings for retrieval and zero-shot classification</li>
-                <li>High-speed bottle inspection: 200 bottles/min, 95%+ accuracy, &lt;1.5% false acceptance rate. 90%
-                  manual effort reduction. Multi camera Inspection System</li>
-                <li>Wrist-watch defect detection: 73% cycle-time reduction (30s &rarr; 8s)</li>
-                <li>Supervised and Unsupervised anomaly detection.</li>
+                <li>Deployed a multi-camera traffic monitoring platform processing 150 RTSP camera streams at ~20 FPS across distributed Jetson + Triton GPU servers using DeepStream.</li>
+                <li>Built real-time ANPR pipelines with conditional routing using TensorRT-optimized models, Triton inference, and Redis-based queue management for strict latency budgets.</li>
+                <li>Integrated Kafka for event streaming and custom DeepStream parsers for model-specific optimization.</li>
+              </ul>
+              <p class="timeline__group">LLM/VLM Fine-tuning, Serving &amp; Architecture</p>
+              <ul>
+                <li>Serve VLMs and LLMs on vLLM via OpenAI API (Qwen-VL 2B/3B, Qwen3 4B, Cosmos 32B) with LoRA/QLoRA adapters.</li>
+                <li>Served concurrent image requests at 2.5&ndash;3 s per 100 images with vLLM capped at ~25% of GPU memory; experienced with inferring concurrent streams for scene understanding.</li>
+                <li>Fine-tuned Qwen-VL model adapters with LoRA/QLoRA (Unsloth) for attribute extraction and scene understanding; currently extending to clip-level scene understanding.</li>
+                <li>Use SigLIP, CLIP and DINOv3 embeddings for retrieval and zero-shot classification.</li>
+              </ul>
+              <p class="timeline__group">Optivity: Training, Benchmarking and Testing Playground</p>
+              <ul>
+                <li>Architected and developed a self-hosted, multi-tenant platform covering dataset ingestion and versioning (class remapping, stratified splits, augmentation), training, evaluation and inference, exposed through a REST API and Python SDK/CLI.</li>
+                <li>Built multi-model training and export pipelines for real-time object detection and segmentation, image classification and zero-shot foundation-model workflows, dispatched through a model registry to CPU and remote GPU workers, with ONNX and OpenVINO export for edge deployment.</li>
+                <li>Implemented evaluation and benchmarking logic (confusion matrices, confidence-threshold sweeps, cross-dataset and cross-version leaderboards) and the backend: FastAPI, PostgreSQL job queue, S3-compatible storage, Docker, integration test suite.</li>
+              </ul>
+              <p class="timeline__group">Industrial Inspection</p>
+              <ul>
+                <li>High-speed bottle inspection (200 bottles/min): anomaly detection on NVIDIA Jetson Xavier with TensorRT and visual RAG (FAISS); &gt;95% accuracy, &lt;1.5% false acceptance, 180&ndash;200 ms latency; cut manual inspection effort by ~90%.</li>
+                <li>Wrist-watch case inspection: 360&deg; top and bottom defect detection with dual-camera synchronization; inspection time per unit down from 30 s to 8 s (73% cycle-time reduction).</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Node 3 -->
+        <!-- Wobot.ai -->
         <div class="timeline__node">
           <div class="timeline__dot"></div>
           <div class="timeline__header">
             <div class="timeline__meta">
               <span class="timeline__date">Sep 2022 &mdash; Nov 2024 &middot; Wobot.ai, Delhi</span>
-              <span class="timeline__title">Computer Vision Engineer</span>
+              <span class="timeline__title">Computer Vision Engineer + Intern</span>
               <span class="timeline__subtitle">Large-Scale Multi-Camera Intelligence</span>
             </div>
             <div class="timeline__chevron">
@@ -254,22 +271,16 @@
                 <li>Implemented ReID-based identity tracking with checkout threshold logic and an alerting pipeline for real-time analytics.</li>
                 <li>Deployed monitoring across customer-facing locations with &gt;20 checkouts/hour operational volume.</li>
               </ul>
-              <p class="timeline__group">Also</p>
-              <ul>
-                <li>Zero-shot object detection &amp; classification</li>
-                <li>Automated training + evaluation pipelines (Docker, CI/CD, MongoDB, MLOps)</li>
-                <li>Multi-object tracking: BoTSort, ByteTrack, Hybrid Sort</li>
-              </ul>
             </div>
           </div>
         </div>
 
-        <!-- Node 2 -->
+        <!-- Schnell Labs -->
         <div class="timeline__node">
           <div class="timeline__dot"></div>
           <div class="timeline__header">
             <div class="timeline__meta">
-              <span class="timeline__date">Jan 2022 &mdash; Sep 2022 &middot; Schnell Labs (Remote)</span>
+              <span class="timeline__date">Jan 2022 &mdash; Aug 2022 &middot; Schnell Labs (Remote)</span>
               <span class="timeline__title">Computer Vision Intern</span>
               <span class="timeline__subtitle">Traffic Surveillance &amp; Edge AI</span>
             </div>
@@ -283,21 +294,20 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Smart traffic monitoring pipeline for edge devices</li>
-                <li>ANPR, object detection, detection &rarr; tracking &rarr; analytics workflow</li>
-                <li>Python, MySQL, Raspberry Pi</li>
+                <li>Contributed to an automated traffic monitoring pipeline for edge devices using computer vision and deep learning.</li>
+                <li>Developed modular detection &rarr; tracking &rarr; analytics workflows using Python and MySQL.</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <!-- Node 1 -->
+        <!-- SVR InfoTech -->
         <div class="timeline__node">
           <div class="timeline__dot"></div>
           <div class="timeline__header">
             <div class="timeline__meta">
               <span class="timeline__date">Oct 2020 &mdash; Jan 2022 &middot; SVR InfoTech, Pune</span>
-              <span class="timeline__title">Robotics Software Engineer</span>
+              <span class="timeline__title">Robotics Software Intern + Engineer</span>
               <span class="timeline__subtitle">Embedded Systems &amp; Factory Automation</span>
             </div>
             <div class="timeline__chevron">
@@ -310,9 +320,8 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Autonomous factory automation prototype (AI + Computer Vision)</li>
-                <li>Jetson Nano, Jetson Xavier NX, Raspberry Pi</li>
-                <li>Introduction to embedded AI deployment</li>
+                <li>Contributed to an autonomous factory automation prototype integrating AI and computer vision.</li>
+                <li>Worked with Jetson Nano, Jetson Xavier NX and Raspberry Pi systems.</li>
               </ul>
             </div>
           </div>
