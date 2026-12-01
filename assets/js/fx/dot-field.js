@@ -26,9 +26,9 @@ const SETTINGS = {
 };
 
 const COLORS = {
-  rest: '#d2cec6',
-  stirred: '#9c978d',
-  hot: '#0b7a5a',
+  rest: '#ddd3c6',
+  stirred: '#b3a597',
+  hot: '#cc785c',
 };
 
 /**

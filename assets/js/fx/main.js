@@ -4,7 +4,6 @@
    loaded on every page.
    ============================================================ */
 
-import { initActivityTerrain } from './activity-terrain.js';
 import { initAgentSteps } from './agent-steps.js';
 import { initContact } from './contact.js';
 import { initDotFields } from './dot-field.js';
@@ -16,4 +15,3 @@ initDotFields();
 initTypewriters();
 initDynamicText();
 initAgentSteps();
-initActivityTerrain();
