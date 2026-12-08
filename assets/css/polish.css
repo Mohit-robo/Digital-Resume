@@ -201,3 +201,17 @@ p, li, .project-card__desc { text-wrap: pretty; }
   .card, .btn, .modal-overlay .modal { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Skip link (visible on keyboard focus only) */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }

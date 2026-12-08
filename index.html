@@ -30,15 +30,11 @@
   <link rel="preload" href="assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js');</script>
   <meta name="theme-color" content="#f7f7f6">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Mohit Gaikwad | Senior AIML Engineer, Computer Vision">
-  <meta property="og:description" content="Production computer vision systems: real-time video analytics, industrial inspection, edge deployment and a self-hosted CV platform.">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohit Gaikwad","jobTitle":"Senior AIML Engineer","sameAs":["https://github.com/Mohit-robo","https://www.linkedin.com/in/mohit-gaikwad-688479193/","https://medium.com/@mohit_gaikwad"]}</script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -50,7 +46,7 @@
         <a href="case-studies.html">Case Studies</a>
         <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -65,7 +61,7 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <!-- INTRO + ABOUT share one interactive dot field (assets/js/fx/dot-field.js) -->
     <div class="fx-field" data-fx="dot-field">
 
@@ -337,7 +333,7 @@
         <h2 class="section__title">Featured Projects</h2>
       </div>
 
-      <div class="projects__grid" data-stagger>
+      <div class="projects__grid">
 
         <!-- Project 1 -->
         <div class="card project-card pro-card" data-modal="sentinel">

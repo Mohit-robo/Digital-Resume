@@ -35,7 +35,7 @@ const PROJECT_DATA = {
       'Scale: 500+ live cameras across 20+ locations → distributed processing with per-location orchestration',
     ],
     outcomes: [
-      { value: '2–5%', label: 'Mismatch (was 15%)' },
+      { value: '2–5%', label: 'Mismatch (was 12–15%)' },
       { value: '500+', label: 'Live Cameras' },
       { value: '20+', label: 'Locations' },
     ],
@@ -56,7 +56,7 @@ const PROJECT_DATA = {
       { value: '>95%', label: 'Accuracy' },
       { value: '<1.5%', label: 'False Accept Rate' },
       { value: '180ms', label: 'Inference Latency' },
-      { value: '~90%', label: 'Manual Effort Reduced' },
+      { value: '~90%', label: 'Manual Effort Reduction' },
     ],
     tags: ['Anomaly Detection', 'TensorRT', 'Real-time Inference', 'Semi-supervised'],
     caseStudyLink: 'case-studies.html#bottle',
@@ -105,7 +105,7 @@ const PROJECT_DATA = {
   oneanomaly: {
     index: 'Personal Project',
     title: 'OneAnomaly',
-    problem: 'Industrial anomaly detection models require large labelled defect datasets — which rarely exist in real manufacturing settings. Most tooling is cloud-only, adding latency and data privacy concerns.',
+    problem: 'Industrial anomaly detection models require large labeled defect datasets — which rarely exist in real manufacturing settings. Most tooling is cloud-only, adding latency and data privacy concerns.',
     approach: 'Hybrid cloud-edge architecture: FAISS-backed vector search runs locally on GPU for sub-millisecond similarity search, while a lightweight FastAPI service provides the cloud UI and remote monitoring layer.',
     challenges: [
       'Label scarcity → unsupervised anomaly detection using feature similarity rather than explicit defect labels',

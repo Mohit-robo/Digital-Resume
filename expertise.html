@@ -28,6 +28,7 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -39,7 +40,7 @@
         <a href="case-studies.html">Case Studies</a>
         <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -54,7 +55,7 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <header class="xp-hero container reveal">
       <p class="xp-eyebrow">Expertise</p>
       <h1 class="xp-hero__title">Platforms I have built, and the stack behind them.</h1>
@@ -233,7 +234,7 @@
           <article class="xp-skill reveal">
             <h3 class="xp-skill__title">Backend &amp; Infrastructure</h3>
             <p class="xp-skill__desc">The services, queues and storage around the models.</p>
-            <ul class="xp-tags" role="list"><li>FastAPI</li><li>REST APIs</li><li>Kafka</li><li>Redis</li><li>MongoDB</li><li>WebSocket / MQTT</li><li>PostgreSQL</li><li>S3-compatible Storage</li><li>AWS (exposure)</li></ul>
+            <ul class="xp-tags" role="list"><li>FastAPI</li><li>REST APIs</li><li>Kafka</li><li>Redis</li><li>MongoDB</li><li>WebSocket / MQTT</li><li>PostgreSQL</li><li>S3-compatible Storage</li><li>AWS</li></ul>
           </article>
           <article class="xp-skill reveal">
             <h3 class="xp-skill__title">Vector Search &amp; AI Infrastructure</h3>

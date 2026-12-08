@@ -28,6 +28,7 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -39,7 +40,7 @@
         <a href="case-studies.html" class="active">Case Studies</a>
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -54,7 +55,7 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <header class="cs-header container reveal">
       <h1 class="cs-header__title">Case Studies</h1>
       <p class="cs-header__sub">Deep technical proof of production deployments across video analytics, industrial inspection and VLM/LLM serving.</p>
@@ -193,7 +194,7 @@
               </div>
               <div class="outcome-card">
                 <div class="outcome-card__value">~90%</div>
-                <div class="outcome-card__label">Manual Effort Reduced</div>
+                <div class="outcome-card__label">Manual Effort Reduction</div>
               </div>
             </div>
           </div>
@@ -260,7 +261,7 @@
             <div class="cs__outcomes">
               <div class="outcome-card">
                 <div class="outcome-card__value">2&ndash;5%</div>
-                <div class="outcome-card__label">Identity Mismatch (Down from 15%)</div>
+                <div class="outcome-card__label">Identity Mismatch (Down from 12&ndash;15%)</div>
               </div>
               <div class="outcome-card">
                 <div class="outcome-card__value">500+</div>
