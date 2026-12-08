@@ -4,11 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohit Gaikwad | Case Studies</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohit Gaikwad | Case Studies">
+  <meta property="og:description" content="Technical case studies highlighting real-world computer vision implementations by Mohit Gaikwad.">
+
   <meta name="description" content="Technical case studies highlighting real-world computer vision implementations by Mohit Gaikwad.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <meta name="theme-color" content="#0D0F14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/case-studies.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -17,10 +27,10 @@
       <div class="nav__links">
         <a href="index.html">Home</a>
         <a href="expertise.html">Expertise</a>
-        <a href="case-studies.html" class="active">Case Studies</a>
-    <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
+        <a href="case-studies.html" class="active" aria-current="page">Case Studies</a>
+        <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -32,13 +42,13 @@
     <a href="index.html">Home</a>
     <a href="expertise.html">Expertise</a>
     <a href="case-studies.html" class="active">Case Studies</a>
-    <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Book Consultation</a>
+    <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <header class="cs-header container reveal">
       <h1 class="cs-header__title">Case Studies</h1>
-      <p class="cs-header__sub">Deep technical proof of production deployments across industrial inspection and video analytics.</p>
+      <p class="cs-header__sub">Technical deep dives into production deployments across industrial inspection and video analytics.</p>
     </header>
 
     <div class="container cs-layout">
@@ -57,14 +67,14 @@
 
           <div class="cs__block">
             <div class="cs__block-label">Approach</div>
-            <p>Built a distributed streaming pipeline using NVIDIA DeepStream as the primary GPU accelerated inference backbone, decoupled via Kafka for event routing and Redis for low-latency state management. Triton Inference Server handled model serving at FP16/INT8 precision for all concurrent models.</p>
+            <p>Built a distributed streaming pipeline using NVIDIA DeepStream as the primary GPU-accelerated inference backbone, decoupled via Kafka for event routing and Redis for low-latency state management. Triton Inference Server handled model serving at FP16/INT8 precision for all concurrent models.</p>
           </div>
 
           <div class="cs__block">
             <div class="cs__block-label">Architecture</div>
             <div class="cs__pipeline">
               <div class="pipeline-steps">
-                <div class="pipeline-step"><div class="pipeline-step__box">100x RTSP Feeds</div><div class="pipeline-step__arrow">&rarr;</div></div>
+                <div class="pipeline-step"><div class="pipeline-step__box">100 RTSP Feeds</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">DeepStream Pipeline</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">Triton (TensorRT)</div><div class="pipeline-step__arrow">&rarr;</div></div>
                 <div class="pipeline-step"><div class="pipeline-step__box">Kafka Event Bus</div><div class="pipeline-step__arrow">&rarr;</div></div>
@@ -112,12 +122,12 @@
 
           <div class="cs__block">
             <div class="cs__block-label">Problem</div>
-            <p>Manual inspection bottleneck in high-speed manufacturing &mdash; could not keep pace with 200 units/minute production rate. High false-acceptance rate causing quality escapes.</p>
+            <p>Manual inspection bottleneck in high-speed manufacturing &mdash; could not keep pace with 200 units/minute production rate. High false-acceptance rate causing quality escapes downstream.</p>
           </div>
 
           <div class="cs__block">
             <div class="cs__block-label">Approach</div>
-            <p>Real-time anomaly detection pipeline with GPU-accelerated inference. Unsupervised + supervised hybrid approach to handle label-scarce manufacturing environment.</p>
+            <p>A real-time anomaly detection pipeline with GPU-accelerated inference. A hybrid unsupervised + supervised approach to handle a label-scarce manufacturing environment.</p>
           </div>
 
           <div class="cs__block">
@@ -173,7 +183,7 @@
               </div>
               <div class="outcome-card">
                 <div class="outcome-card__value">~90%</div>
-                <div class="outcome-card__label">Manual Effort Reduced</div>
+                <div class="outcome-card__label">Manual Effort Reduction</div>
               </div>
             </div>
           </div>
@@ -192,7 +202,7 @@
 
           <div class="cs__block">
             <div class="cs__block-label">Approach</div>
-            <p>Custom multi-camera ReID pipeline with tracker integration and iterative retraining on real-world failure cases.</p>
+            <p>A custom multi-camera ReID pipeline with tracker integration and iterative retraining on real-world failure cases.</p>
           </div>
 
           <div class="cs__block">
@@ -200,7 +210,7 @@
             <div class="cs__pipeline">
               <div class="pipeline-steps">
                 <div class="pipeline-step">
-                  <div class="pipeline-step__box">RTSP Feeds (1..N)</div>
+                  <div class="pipeline-step__box">RTSP Feeds (1&hellip;N)</div>
                   <div class="pipeline-step__arrow">&rarr;</div>
                 </div>
                 <div class="pipeline-step">
@@ -240,7 +250,7 @@
             <div class="cs__outcomes">
               <div class="outcome-card">
                 <div class="outcome-card__value">2&ndash;5%</div>
-                <div class="outcome-card__label">Identity Mismatch (Down from 15%)</div>
+                <div class="outcome-card__label">Identity Mismatch (Down from 12&ndash;15%)</div>
               </div>
               <div class="outcome-card">
                 <div class="outcome-card__value">500+</div>
@@ -300,7 +310,7 @@
             <div class="cs__challenges">
               <div class="cs__challenge-item">Dual-camera synchronization without frame drift &rarr; hardware trigger with sub-millisecond sync tolerance</div>
               <div class="cs__challenge-item">Multiple surface types with different defect signatures &rarr; per-surface specialized detection heads</div>
-              <div class="cs__challenge-item">Cycle-time constraint (must be faster than manual 30s) &rarr; parallel inference on both camera feeds with batched model execution</div>
+              <div class="cs__challenge-item">Cycle-time constraint (must beat the manual 30s) &rarr; parallel inference on both camera feeds with batched model execution</div>
               <div class="cs__challenge-item">High-gloss reflective surface making consistent imaging difficult &rarr; custom diffuse lighting rig engineered to eliminate specular reflections</div>
             </div>
           </div>
@@ -332,7 +342,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer container reveal">
+  <footer class="footer container">
     <div class="footer__inner">
       <div class="footer__left">
         Mohit<span>.</span>
@@ -347,7 +357,7 @@
           LinkedIn
         </a>
         <a href="https://medium.com/@mohit_gaikwad" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           Medium
         </a>
         <a href="mailto:mohitgaikwad2804@gmail.com">

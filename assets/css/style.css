@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* --- Google Fonts --- */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts are loaded via <link> in each page's <head> (faster than @import). */
 
 /* --- CSS Custom Properties --- */
 :root {
@@ -17,7 +17,7 @@
   --accent-dim:   rgba(0, 194, 168, 0.12);
   --accent-glow:  rgba(0, 194, 168, 0.25);
   --text:         #E8ECF4;
-  --text-muted:   #6B7280;
+  --text-muted:   #8A93A3;
   --text-dim:     #9CA3AF;
   --font-display: 'Space Grotesk', sans-serif;
   --font-body:    'Inter', sans-serif;
@@ -33,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
   font-size: 16px;
 }
 
@@ -142,7 +143,7 @@ ul { list-style: none; }
   font-weight: 600;
   color: var(--bg) !important;
   background: var(--accent);
-  padding: 0.5rem 1.25rem;
+  padding: 0.65rem 1.25rem;
   border-radius: var(--radius);
   transition: background var(--transition), box-shadow var(--transition), transform var(--transition) !important;
 }
@@ -162,7 +163,11 @@ ul { list-style: none; }
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
-  padding: 6px;
+  padding: 12px 10px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
 }
@@ -204,12 +209,15 @@ ul { list-style: none; }
 
 .nav__mobile-close {
   position: absolute;
-  top: 1.25rem;
-  right: 1.5rem;
+  top: 0.75rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
   background: none;
   border: none;
   color: var(--text-muted);
-  font-size: 1.75rem;
+  font-size: 2rem;
   cursor: pointer;
   transition: color var(--transition);
 }
@@ -227,11 +235,11 @@ ul { list-style: none; }
 }
 
 .section {
-  padding: 6rem 0;
+  padding-block: 6rem;
 }
 
 .section--tight {
-  padding: 4rem 0;
+  padding-block: 4rem;
 }
 
 .section__header {
@@ -299,7 +307,7 @@ ul { list-style: none; }
   border-radius: var(--radius);
   border: none;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
   text-decoration: none;
 }
 
@@ -333,7 +341,7 @@ ul { list-style: none; }
 .tag {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--accent);
   background: var(--accent-dim);
@@ -391,7 +399,7 @@ ul { list-style: none; }
 
 .footer {
   border-top: 1px solid var(--border);
-  padding: 3rem 0;
+  padding-block: 3rem;
 }
 
 .footer__inner {
@@ -443,8 +451,45 @@ ul { list-style: none; }
   .nav__links { display: none; }
   .nav__hamburger { display: flex; }
 
-  .section { padding: 4rem 0; }
+  .section { padding-block: 4rem; }
+  .section--tight { padding-block: 3rem; }
   .container { padding: 0 1.25rem; }
 
   .footer__inner { flex-direction: column; align-items: flex-start; }
+  .footer__links { flex-wrap: wrap; gap: 1rem 1.5rem; }
+}
+
+/* ============================================================
+   FOCUS + REDUCED MOTION
+   ============================================================ */
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

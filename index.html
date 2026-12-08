@@ -5,26 +5,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohit Gaikwad | Computer Vision Systems Engineer</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohit Gaikwad | Computer Vision Systems Engineer">
+  <meta property="og:description" content="Production-focused Computer Vision Engineer specializing in real-time AI systems, surveillance, industrial inspection, and edge deployment.">
+
   <meta name="description"
     content="Production-focused Computer Vision Engineer specializing in real-time AI systems, surveillance, industrial inspection, and edge deployment.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <meta name="theme-color" content="#0D0F14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/modals.css">
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
     <div class="nav__inner">
       <a href="index.html" class="nav__logo">Mohit<span>.</span></a>
       <div class="nav__links">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="expertise.html">Expertise</a>
         <a href="case-studies.html">Case Studies</a>
         <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -39,7 +49,7 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="container hero__inner">
@@ -58,7 +68,7 @@
 
           <div class="hero__metrics">
             <div class="metric">
-              <div class="metric__value">3.5<span>+</span></div>
+              <div class="metric__value">4<span>+</span></div>
               <div class="metric__label">Years Experience</div>
             </div>
             <div class="metric">
@@ -67,13 +77,13 @@
             </div>
             <div class="metric">
               <div class="metric__value">200<span>/min</span></div>
-              <div class="metric__label">High-Speed Insp.</div>
+              <div class="metric__label">Units Inspected</div>
             </div>
           </div>
         </div>
 
         <div class="hero__visual reveal">
-          <svg class="pipeline-svg" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="pipeline-svg" role="img" aria-label="Pipeline: RTSP stream to TensorRT inference to real-time analytics" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="50" y="50" width="200" height="60" rx="8" stroke="var(--accent)" stroke-width="2"
               fill="var(--surface)" />
             <text x="150" y="85" fill="var(--text)" font-family="JetBrains Mono" font-size="14"
@@ -109,13 +119,13 @@
       </div>
       <div class="about__grid">
         <div class="about__text">
-          <p>Production-focused Computer Vision Engineer with 3.5+ years of experience designing and deploying real-time
-            AI systems across video analytics, surveillance, industrial inspection, and robotics. Specialized in
-            end-to-end vision pipelines, from model optimization using TensorRT, Triton and DeepStream to edge
-            deployment on Jetson devices. At Wobot.ai, built multi-camera ReID systems covering 500+ live cameras across
-            20+ restaurant locations. At Griffyn Robotech, currently engineering industrial inspection pipelines
-            processing 200 units per minute with 95%+ accuracy. My work sits at the intersection of computer vision and
-            systems engineering, writing code that ships, stays stable, and solves real operational problems.</p>
+          <p>I am a production-focused Computer Vision Engineer with 4+ years of experience designing and deploying
+            real-time AI systems across video analytics, surveillance, industrial inspection, and robotics. I specialize
+            in end-to-end vision pipelines, from model optimization with TensorRT, Triton, and DeepStream to edge
+            deployment on Jetson devices. At Wobot.ai, I built multi-camera ReID systems covering 500+ live cameras
+            across 20+ restaurant locations. At Griffyn Robotech, I am building industrial inspection pipelines that
+            process 200 units per minute with 95%+ accuracy. My work sits at the intersection of computer vision and
+            systems engineering: I write code that ships, stays stable, and solves real operational problems.</p>
         </div>
         <div class="about__callouts">
           <div class="about__callout">
@@ -164,12 +174,12 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Sentinel: 100 RTSP stream traffic platform (DeepStream + Redis + Kafka) with face recognition, ANPR,
-                  vehicle classification, occupancy detection and Traffic Signal Violations</li>
-                <li>High-speed bottle inspection: 200 bottles/min, 95%+ accuracy, &lt;1.5% false acceptance rate. 90%
-                  manual effort reduction. Multi camera Inspection System</li>
+                <li>Sentinel: traffic platform handling 100 RTSP streams (DeepStream + Redis + Kafka) with face recognition, ANPR,
+                  vehicle classification, occupancy detection, and traffic signal violation detection</li>
+                <li>High-speed bottle inspection: 200 bottles/min, 95%+ accuracy, &lt;1.5% false acceptance rate, and a 90%
+                  reduction in manual effort. Multi-camera inspection system</li>
                 <li>Wrist-watch defect detection: 73% cycle-time reduction (30s &rarr; 8s)</li>
-                <li>Supervised and Unsupervised anomaly detection.</li>
+                <li>Supervised and unsupervised anomaly detection</li>
               </ul>
             </div>
           </div>
@@ -194,12 +204,12 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Drive-thru analytics: Multi camera vehicle ReID across 500+ cameras, 20+ QSR locations</li>
-                <li>Reduced identity mismatch from 12&ndash;15% &rarr; 2&ndash;5%</li>
+                <li>Drive-thru analytics: multi-camera vehicle ReID across 500+ cameras and 20+ QSR locations</li>
+                <li>Reduced identity mismatch from 12&ndash;15% to 2&ndash;5%</li>
                 <li>Staff-assisted checkout detection system (&gt;20 checkouts/hour)</li>
-                <li>Zero-shot object detection &amp; classification</li>
-                <li>Automated training + evaluation pipelines (Docker, CI/CD, MongoDB, MLOps)</li>
-                <li>Multi-object tracking: BoTSort, ByteTrack, Hybrid Sort</li>
+                <li>Zero-shot object detection and classification</li>
+                <li>Automated training and evaluation pipelines (Docker, CI/CD, MongoDB, MLOps)</li>
+                <li>Multi-object tracking: BoTSort, ByteTrack, HybridSort</li>
               </ul>
             </div>
           </div>
@@ -225,7 +235,7 @@
             <div class="timeline__body-border">
               <ul>
                 <li>Smart traffic monitoring pipeline for edge devices</li>
-                <li>ANPR, object detection, detection &rarr; tracking &rarr; analytics workflow</li>
+                <li>ANPR and object detection within a detection &rarr; tracking &rarr; analytics workflow</li>
                 <li>Python, MySQL, Raspberry Pi</li>
               </ul>
             </div>
@@ -251,9 +261,9 @@
           <div class="timeline__body">
             <div class="timeline__body-border">
               <ul>
-                <li>Autonomous factory automation prototype (AI + Computer Vision)</li>
+                <li>Autonomous factory automation prototype (AI and computer vision)</li>
                 <li>Jetson Nano, Jetson Xavier NX, Raspberry Pi</li>
-                <li>Introduction to embedded AI deployment</li>
+                <li>First hands-on experience with embedded AI deployment</li>
               </ul>
             </div>
           </div>
@@ -269,7 +279,7 @@
         <h2 class="section__title">Featured Projects</h2>
       </div>
 
-      <div class="projects__grid" data-stagger>
+      <div class="projects__grid">
 
         <!-- Project 1 -->
         <div class="card project-card pro-card" data-modal="sentinel">
@@ -287,7 +297,7 @@
           </div>
           <div class="project-card__footer">
             <a href="case-studies.html#sentinel" class="project-card__link">Case Study &rarr;</a>
-            <span class="project-card__expand-hint">Click to expand</span>
+            <span class="project-card__expand-hint">Click for details</span>
           </div>
         </div>
 
@@ -296,7 +306,7 @@
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">Multi-Camera Drive-Thru ReID</h3>
           <p class="project-card__desc">500+ cameras &middot; 20+ locations &middot; Identity mismatch reduced from
-            12&ndash;15% &rarr; 2&ndash;5% using custom cross-camera ReID with iterative failure-case retraining.</p>
+            12&ndash;15% to 2&ndash;5% using custom cross-camera ReID with iterative failure-case retraining.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">ReID</span>
             <span class="project-card__metric">Multi-camera</span>
@@ -306,7 +316,7 @@
           </div>
           <div class="project-card__footer">
             <a href="case-studies.html#reid" class="project-card__link">Case Study &rarr;</a>
-            <span class="project-card__expand-hint">Click to expand</span>
+            <span class="project-card__expand-hint">Click for details</span>
           </div>
         </div>
 
@@ -315,7 +325,7 @@
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">High-Speed Bottle Inspection</h3>
           <p class="project-card__desc">200 bottles/min &middot; &gt;95% accuracy &middot; &lt;1.5% false acceptance
-            &middot; ~90% manual effort reduced. Unsupervised + supervised hybrid anomaly detection at sub-200ms
+            &middot; ~90% less manual effort. Hybrid unsupervised + supervised anomaly detection at sub-200ms
             latency.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">Anomaly Detection</span>
@@ -324,7 +334,7 @@
           </div>
           <div class="project-card__footer">
             <a href="case-studies.html#bottle" class="project-card__link">Case Study &rarr;</a>
-            <span class="project-card__expand-hint">Click to expand</span>
+            <span class="project-card__expand-hint">Click for details</span>
           </div>
         </div>
 
@@ -332,8 +342,8 @@
         <div class="card project-card pro-card" data-modal="watch">
           <div class="project-card__badge">Professional</div>
           <h3 class="project-card__title">Wrist-Watch Defect Detection</h3>
-          <p class="project-card__desc">73% inspection cycle-time reduction (30s &rarr; 8s/unit). Dual-camera
-            synchronized capture providing 360&deg; surface coverage with automated defect classification across
+          <p class="project-card__desc">73% inspection cycle-time reduction (30s &rarr; 8s per unit). Dual-camera
+            synchronized capture gives 360&deg; surface coverage, with automated defect classification across
             multiple surface types.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">Defect Detection</span>
@@ -342,7 +352,7 @@
           </div>
           <div class="project-card__footer">
             <a href="case-studies.html#watch" class="project-card__link">Case Study &rarr;</a>
-            <span class="project-card__expand-hint">Click to expand</span>
+            <span class="project-card__expand-hint">Click for details</span>
           </div>
         </div>
 
@@ -350,8 +360,8 @@
         <div class="card project-card personal-card pro-card" data-modal="oneanomaly">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneAnomaly</h3>
-          <p class="project-card__desc">Hybrid cloud-edge anomaly detection software. FAISS vector search &middot; Local
-            GPU inference &middot; Cloud UI.</p>
+          <p class="project-card__desc">Hybrid cloud-edge anomaly detection software. FAISS vector search &middot; local
+            GPU inference &middot; cloud UI.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">FAISS</span>
             <span class="project-card__metric">Vector Search</span>
@@ -359,7 +369,7 @@
             <span class="project-card__metric">FastAPI</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/1Pe55xFPka3QdtNQP5wq02QVEKxybPMWf/preview" allow="autoplay"
+            <iframe src="https://drive.google.com/file/d/1Pe55xFPka3QdtNQP5wq02QVEKxybPMWf/preview" title="OneAnomaly demo video" loading="lazy"
               allowfullscreen></iframe>
           </div>
           <div class="project-card__footer">
@@ -372,7 +382,7 @@
         <div class="card project-card personal-card pro-card" data-modal="oneproductiq">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneProductIQ</h3>
-          <p class="project-card__desc">AI-powered E-commerce platform using LLMs, VLMs, RAG, and agentic tool calling
+          <p class="project-card__desc">AI-powered e-commerce platform using LLMs, VLMs, RAG, and agentic tool calling
             for multimodal product search and recommendations.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">VLM</span>
@@ -381,7 +391,7 @@
             <span class="project-card__metric">Multimodal</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/1p_Q4UMxs6cwAH6eFBvM9XaSNTryGsFqA/preview" allow="autoplay"
+            <iframe src="https://drive.google.com/file/d/1p_Q4UMxs6cwAH6eFBvM9XaSNTryGsFqA/preview" title="OneProductIQ demo video" loading="lazy"
               allowfullscreen></iframe>
           </div>
           <div class="project-card__footer">
@@ -394,14 +404,14 @@
         <div class="card project-card personal-card pro-card" data-modal="oneeye">
           <div class="project-card__badge personal">Personal Project</div>
           <h3 class="project-card__title">OneEye</h3>
-          <p class="project-card__desc">An advanced computer vision system prototype exploring scalable, real-time
-            monitoring architectures with a focus on edge deployment and multi-stream processing.</p>
+          <p class="project-card__desc">A computer vision prototype exploring scalable, real-time monitoring architectures,
+            with a focus on edge deployment and multi-stream processing.</p>
           <div class="project-card__metrics">
             <span class="project-card__metric">Computer Vision</span>
             <span class="project-card__metric">Architecture</span>
           </div>
           <div class="project-card__video project-card__video--large">
-            <iframe src="https://drive.google.com/file/d/19tzTw2nXWbsfilAGK9BaxfdkZVoHF_cT/preview" allow="autoplay"
+            <iframe src="https://drive.google.com/file/d/19tzTw2nXWbsfilAGK9BaxfdkZVoHF_cT/preview" title="OneEye demo video" loading="lazy"
               allowfullscreen></iframe>
           </div>
           <div class="project-card__footer">
@@ -417,7 +427,7 @@
     <section class="section section--tight container reveal">
       <div class="contact-cta">
         <div class="contact-cta__label">04 / Contact</div>
-        <h2 class="contact-cta__title">Let's Build Something Together</h2>
+        <h2 class="contact-cta__title">Let&rsquo;s Build Something Together</h2>
         <p class="contact-cta__sub">Available for full-time roles, contract projects, and technical collaborations in
           computer vision and AI systems engineering.</p>
         <div class="contact-cta__actions">
@@ -431,7 +441,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer container reveal">
+  <footer class="footer container">
     <div class="footer__inner">
       <div class="footer__left">
         Mohit<span>.</span>
@@ -458,7 +468,7 @@
         <a href="https://medium.com/@mohit_gaikwad" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
-            <path d="M4 4h16v16H4z"></path>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
           Medium
         </a>

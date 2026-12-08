@@ -26,7 +26,8 @@
 /* ---- CASE STUDY ARTICLE ---- */
 
 .case-study {
-  padding: 5rem 0;
+  padding: 4rem 0;
+  scroll-margin-top: var(--nav-h);
   border-bottom: 1px solid var(--border);
 }
 
@@ -36,7 +37,7 @@
 
 .cs__index {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -59,7 +60,7 @@
 
 .cs__block-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -100,7 +101,7 @@
 .cs__challenge-item::before {
   content: '//';
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--accent);
   flex-shrink: 0;
   line-height: 1.55;
@@ -201,7 +202,7 @@
 
 .cs-toc__title {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -220,7 +221,7 @@
   padding: 0.4rem 0.75rem;
   border-radius: 6px;
   border-left: 2px solid transparent;
-  transition: all var(--transition);
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
 }
 
 .cs-toc__link:hover,
@@ -244,7 +245,8 @@
   .cs-toc { display: none; }
   .pipeline-steps { flex-direction: column; align-items: flex-start; }
   .pipeline-step { flex-direction: column; align-items: flex-start; }
-  .pipeline-step__arrow { transform: rotate(90deg); }
+  .pipeline-step__arrow { transform: rotate(90deg); padding: 0.25rem 1rem; }
+  .case-study { padding: 3rem 0; }
 }
 
 @media (max-width: 600px) {

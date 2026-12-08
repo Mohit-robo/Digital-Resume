@@ -4,11 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohit Gaikwad | Technical Expertise</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohit Gaikwad | Technical Expertise">
+  <meta property="og:description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Computer Vision Engineer.">
+
   <meta name="description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Computer Vision Engineer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <meta name="theme-color" content="#0D0F14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/expertise.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -16,11 +26,11 @@
       <a href="index.html" class="nav__logo">Mohit<span>.</span></a>
       <div class="nav__links">
         <a href="index.html">Home</a>
-        <a href="expertise.html" class="active">Expertise</a>
+        <a href="expertise.html" class="active" aria-current="page">Expertise</a>
         <a href="case-studies.html">Case Studies</a>
         <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -35,7 +45,7 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main>
+  <main id="main">
     <header class="expertise-header container reveal">
       <h1 class="expertise-header__title">Technical Expertise</h1>
       <p class="expertise-header__sub">Tools and systems I have deployed in production.</p>
@@ -168,7 +178,7 @@
             <span class="tag">Redis</span>
             <span class="tag">MongoDB</span>
             <span class="tag">WebSocket / MQTT</span>
-            <span class="tag">AWS (exposure)</span>
+            <span class="tag">AWS</span>
           </div>
         </div>
 
@@ -216,7 +226,7 @@
             <div class="evo-step__content">
               <div class="evo-step__year">2020</div>
               <div class="evo-step__label">Embedded Systems</div>
-              <div class="evo-step__desc">Hardware level integration and basic prototypes.</div>
+              <div class="evo-step__desc">Hardware-level integration and basic prototypes.</div>
             </div>
           </div>
 
@@ -240,7 +250,7 @@
             <div class="evo-step__content">
               <div class="evo-step__year">2022</div>
               <div class="evo-step__label">Traffic Surveillance &amp; Edge AI</div>
-              <div class="evo-step__desc">Real-world deployment, ANPR pipelines, Jetson optimization.</div>
+              <div class="evo-step__desc">Real-world deployment, ANPR pipelines, and Jetson optimization.</div>
             </div>
           </div>
 
@@ -252,7 +262,7 @@
             <div class="evo-step__content">
               <div class="evo-step__year">2023&ndash;2024</div>
               <div class="evo-step__label">Production Multi-Camera Systems</div>
-              <div class="evo-step__desc">At-scale ReID, cross-camera tracking, MLOps, 500+ streams.</div>
+              <div class="evo-step__desc">Large-scale ReID, cross-camera tracking, MLOps, and 500+ camera streams.</div>
             </div>
           </div>
 
@@ -264,7 +274,7 @@
             <div class="evo-step__content">
               <div class="evo-step__year">2024&ndash;Present</div>
               <div class="evo-step__label">Real-Time Industrial Vision</div>
-              <div class="evo-step__desc">High-speed inspection, TensorRT/Triton, sub-200ms latency limits.</div>
+              <div class="evo-step__desc">High-speed inspection with TensorRT/Triton under sub-200ms latency limits.</div>
             </div>
           </div>
         </div>
@@ -287,7 +297,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer container reveal">
+  <footer class="footer container">
     <div class="footer__inner">
       <div class="footer__left">
         Mohit<span>.</span>
@@ -302,7 +312,7 @@
           LinkedIn
         </a>
         <a href="https://medium.com/@mohit_gaikwad" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           Medium
         </a>
         <a href="mailto:mohitgaikwad2804@gmail.com">
