@@ -7,17 +7,17 @@ const PROJECT_DATA = {
   sentinel: {
     index: 'Professional Project',
     title: 'Sentinel: Real-Time Traffic Monitoring Platform',
-    problem: '100+ simultaneous RTSP streams required real-time detection of traffic violations, vehicle classification, ANPR, face recognition, and occupancy — all without frame-drop or alert delay at production scale.',
+    problem: '150 simultaneous RTSP streams required real-time detection of traffic violations, vehicle classification, ANPR, face recognition, and occupancy — all without frame-drop or alert delay at production scale.',
     approach: 'Built a distributed DeepStream + Triton pipeline decoupled via Kafka for event routing and Redis for low-latency state management. All models served at FP16/INT8 precision.',
     challenges: [
-      'Scaling to 100 concurrent streams without GPU memory overflow → multi-process DeepStream bins with stream mux optimization',
+      'Scaling to 150 concurrent streams without GPU memory overflow → multi-process DeepStream bins with stream mux optimization',
       'Low-latency event delivery across analytics modules → Kafka partitioning with per-stream consumer groups',
       'Model serving for 5+ tasks per stream → Triton dynamic batching with per-model concurrency controls',
       'Real-time face matching across non-overlapping views → FAISS-backed feature vector store',
     ],
     outcomes: [
-      { value: '100', label: 'RTSP Streams' },
-      { value: '30 FPS', label: 'Maintained' },
+      { value: '150', label: 'RTSP Streams' },
+      { value: '~20 FPS', label: 'Per Stream' },
       { value: '5+', label: 'Analytics Modules' },
       { value: '<500ms', label: 'Alert Latency' },
     ],
@@ -27,7 +27,7 @@ const PROJECT_DATA = {
   reid: {
     index: 'Professional Project',
     title: 'Multi-Camera Drive-Thru ReID',
-    problem: 'Tracking individual vehicles across non-overlapping camera views in drive-thru lanes. Identity switches made dwell-time analytics unreliable across 20+ QSR locations.',
+    problem: 'Tracking individual vehicles across non-overlapping camera views in drive-thru lanes. Identity switches caused dwell-time analytics to be unreliable — impacting operations across 20+ QSR locations.',
     approach: 'Custom cross-camera ReID pipeline with single-camera tracker integration and iterative retraining using real-world failure cases as hard negatives.',
     challenges: [
       'Occlusion, lighting variation, and vehicle appearance similarity → robust feature extractors with cosine similarity matching',
@@ -35,7 +35,7 @@ const PROJECT_DATA = {
       'Scale: 500+ live cameras across 20+ locations → distributed processing with per-location orchestration',
     ],
     outcomes: [
-      { value: '2–5%', label: 'Mismatch (was 12–15%)' },
+      { value: '2–5%', label: 'Mismatch (was 15%)' },
       { value: '500+', label: 'Live Cameras' },
       { value: '20+', label: 'Locations' },
     ],
@@ -45,8 +45,8 @@ const PROJECT_DATA = {
   bottle: {
     index: 'Professional Project',
     title: 'High-Speed Bottle Inspection',
-    problem: 'Manual inspection was a bottleneck in high-speed manufacturing and could not keep pace with a 200 units/minute production rate. A high false-acceptance rate caused quality escapes downstream.',
-    approach: 'Real-time anomaly detection pipeline with GPU-accelerated inference. A hybrid unsupervised + supervised approach to handle a label-scarce manufacturing environment.',
+    problem: 'Manual inspection bottleneck in high-speed manufacturing — could not keep pace with 200 units/minute production rate. High false-acceptance rate causing quality escapes downstream.',
+    approach: 'Real-time anomaly detection pipeline with GPU-accelerated inference. Unsupervised + supervised hybrid approach to handle label-scarce manufacturing environment.',
     challenges: [
       'Maintaining inference latency under 200ms at 200 units/min → TensorRT optimization + async pipeline stages',
       'Low defect sample availability → unsupervised + semi-supervised anomaly detection methods',
@@ -56,7 +56,7 @@ const PROJECT_DATA = {
       { value: '>95%', label: 'Accuracy' },
       { value: '<1.5%', label: 'False Accept Rate' },
       { value: '180ms', label: 'Inference Latency' },
-      { value: '~90%', label: 'Manual Effort Reduction' },
+      { value: '~90%', label: 'Manual Effort Reduced' },
     ],
     tags: ['Anomaly Detection', 'TensorRT', 'Real-time Inference', 'Semi-supervised'],
     caseStudyLink: 'case-studies.html#bottle',
@@ -64,7 +64,7 @@ const PROJECT_DATA = {
   watch: {
     index: 'Professional Project',
     title: 'Wrist-Watch Defect Detection',
-    problem: 'Manual 360° visual inspection of wrist-watch cases took 30 seconds per unit, creating a production bottleneck and inconsistent results across bezel, case back, lugs, and crystal surfaces.',
+    problem: 'Manual 360° visual inspection of wrist-watch cases taking 30 seconds per unit — creating a production bottleneck with inconsistent results across bezel, case back, lugs, and crystal surfaces.',
     approach: 'Dual-camera synchronized rig capturing all watch surfaces in a single pass. Hardware trigger synchronization eliminates frame drift. Per-surface specialized detection heads for different defect signatures.',
     challenges: [
       'Dual-camera synchronization without frame drift → hardware trigger with sub-millisecond sync tolerance',
@@ -83,10 +83,29 @@ const PROJECT_DATA = {
   },
 
   // ---- Personal Projects ----
+  optivity: {
+    index: 'Personal Project',
+    title: 'Optivity: Self-Hosted Computer Vision Platform',
+    problem: 'Teams that cannot send data to the cloud still need a full computer vision workflow: labelling, dataset versioning, training, evaluation and deployment. Hosted tools assume cloud storage and per-image pricing.',
+    approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through a REST API, a Python SDK and a CLI.',
+    challenges: [
+      'Running training on any machine → workers register and heartbeat, claim jobs with SELECT FOR UPDATE SKIP LOCKED, and publish checkpoints to S3 with sha256-verified caching',
+      'Many architectures behind one UI → a model registry that describes each architecture, its task and its trainer, so D-FINE, ResNet and timm models share one flow',
+      'Fast inference without GPUs → OpenVINO IR export of D-FINE checkpoints',
+      'Dataset quality → spatial health heatmaps, class ontology checks and RoboQL search',
+    ],
+    outcomes: [
+      { value: '16.75 ms', label: 'OpenVINO CPU / frame' },
+      { value: '22.6 ms', label: 'ONNX Runtime CPU / frame' },
+      { value: 'Detect + Classify', label: 'Task Types' },
+      { value: '0', label: 'Cloud Dependencies' },
+    ],
+    tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'Docker', 'OpenVINO', 'ONNX', 'D-FINE', 'DINOv3', 'MLOps'],
+  },
   oneanomaly: {
     index: 'Personal Project',
     title: 'OneAnomaly',
-    problem: 'Industrial anomaly detection models require large labeled defect datasets, which rarely exist in real manufacturing settings. Most tooling is also cloud-only, adding latency and data privacy concerns.',
+    problem: 'Industrial anomaly detection models require large labelled defect datasets — which rarely exist in real manufacturing settings. Most tooling is cloud-only, adding latency and data privacy concerns.',
     approach: 'Hybrid cloud-edge architecture: FAISS-backed vector search runs locally on GPU for sub-millisecond similarity search, while a lightweight FastAPI service provides the cloud UI and remote monitoring layer.',
     challenges: [
       'Label scarcity → unsupervised anomaly detection using feature similarity rather than explicit defect labels',
@@ -100,44 +119,6 @@ const PROJECT_DATA = {
     ],
     tags: ['FAISS', 'Vector Search', 'Anomaly Detection', 'FastAPI', 'Edge AI'],
     caseStudyLink: 'https://github.com/Mohit-robo/OneAnomaly',
-    caseStudyLabel: 'GitHub Repo',
-  },
-  oneproductiq: {
-    index: 'Personal Project',
-    title: 'OneProductIQ',
-    problem: 'E-commerce search is often keyword-only, so users cannot find products by describing them in natural language or uploading reference images. This leads to poor discovery and lost conversions.',
-    approach: 'Multimodal retrieval pipeline using Qwen3-VL for visual understanding, RAG for product context, and an agentic tool-calling layer to handle complex queries like "find me something similar to this but cheaper".',
-    challenges: [
-      'Multimodal query understanding (text + image) → Qwen3-VL for joint embedding and reasoning',
-      'Real-time product recommendations → pre-built vector index with incremental updates',
-      'Agent tool calling stability → structured output prompting with retry logic',
-    ],
-    outcomes: [
-      { value: 'VLM', label: 'Powered Search' },
-      { value: 'RAG', label: 'Product Context' },
-      { value: 'Agentic', label: 'Tool Calling' },
-    ],
-    tags: ['VLM', 'Qwen3-VL', 'RAG', 'Prompt Engineering', 'Multimodal', 'LangChain'],
-    caseStudyLink: 'https://github.com/Mohit-robo/OneProductIQ',
-    caseStudyLabel: 'GitHub Repo',
-  },
-  oneeye: {
-    index: 'Personal Project',
-    title: 'OneEye',
-    problem: 'Prototype exploration of scalable real-time monitoring architectures — targeting the challenge of processing multiple simultaneous video streams on resource-constrained edge hardware.',
-    approach: 'Modular pipeline design with pluggable inference backends, focused on Jetson-class edge deployment and multi-stream RTSP processing with minimal resource overhead.',
-    challenges: [
-      'Multi-stream processing on edge GPU → async pipeline stages with shared model instances',
-      'Memory constraints on Jetson → INT8 quantization and model pruning',
-      'Architecture modularity → plugin-style detector/tracker interfaces for swappable components',
-    ],
-    outcomes: [
-      { value: 'Edge', label: 'Optimized' },
-      { value: 'Multi-stream', label: 'RTSP Processing' },
-      { value: 'Modular', label: 'Plugin Architecture' },
-    ],
-    tags: ['Computer Vision', 'Edge AI', 'Jetson', 'RTSP', 'Real-time'],
-    caseStudyLink: 'https://github.com/Mohit-robo/OneEye',
     caseStudyLabel: 'GitHub Repo',
   },
 };
@@ -185,7 +166,7 @@ function buildModalHTML(data) {
       <div class="modal-tags">${tagsHTML}</div>
     </div>
 
-    <a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} &rarr;</a>
+    ${data.caseStudyLink ? `<a href="${data.caseStudyLink}" class="modal-link" target="${data.caseStudyLink.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer">${caseStudyLabel} </a>` : ''}
   `;
 }
 
@@ -195,6 +176,20 @@ function buildModalHTML(data) {
   const closeBtn = document.getElementById('modal-close');
 
   if (!overlay) return;
+
+  let lastFocus = null;
+
+  // Cards are keyboard-reachable and open on Enter or Space
+  document.querySelectorAll('.pro-card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
 
   // Open modal on pro-card click (but NOT on case study link click)
   document.querySelectorAll('.pro-card').forEach(card => {
@@ -207,34 +202,18 @@ function buildModalHTML(data) {
       const data = PROJECT_DATA[key];
       if (!data) return;
 
-      openModal(data, card);
-    });
-    // Keyboard access: cards behave like buttons
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.addEventListener('keydown', (e) => {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
-        e.preventDefault();
-        card.click();
-      }
+      content.innerHTML = buildModalHTML(data);
+      lastFocus = card;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
     });
   });
 
-  let lastFocus = null;
-
-  function openModal(data, trigger) {
-    lastFocus = trigger;
-    content.innerHTML = buildModalHTML(data);
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-  }
-
   function closeModal() {
-    if (!overlay.classList.contains('open')) return;
     overlay.classList.remove('open');
     document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
   closeBtn.addEventListener('click', closeModal);

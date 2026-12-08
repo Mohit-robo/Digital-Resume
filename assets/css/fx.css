@@ -1,0 +1,528 @@
+/* ============================================================
+   FX LAYER: styles for the motion effects in assets/js/fx/.
+   Loaded after polish.css on every page. Every effect is
+   progressive enhancement; see DESIGN.md "Motion effects".
+   ============================================================ */
+
+.fx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.fx-locked { overflow: hidden; }
+
+/* ============================================================
+   Dot field (Intro + About)
+   ============================================================ */
+.fx-field { position: relative; isolation: isolate; }
+.fx-field__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 260px), transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 260px), transparent 100%);
+}
+/* The canvas replaces the CSS dotted grid once it is drawing. */
+.fx-field.is-live .hero::before { display: none; }
+
+/* ============================================================
+   Typewriter (hero role line)
+   ============================================================ */
+.fx-tw { display: grid; color: var(--text); }
+.fx-tw__ghost, .fx-tw__live { grid-area: 1 / 1; }
+.fx-tw__ghost { visibility: hidden; }
+.fx-tw__live { white-space: pre-wrap; }
+.fx-tw__sel { background: rgba(11, 122, 90, 0.16); border-radius: 2px; }
+.fx-tw__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  border-radius: 1px;
+}
+.fx-tw__live.is-idle .fx-tw__caret { animation: fx-caret 1.05s steps(1, end) infinite; }
+@keyframes fx-caret { 50% { opacity: 0; } }
+
+/* ============================================================
+   "Coming soon" badge + decode effect
+   ============================================================ */
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: 0.12em;
+}
+.soon-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+.fx-decode { display: inline; }
+.fx-decode__cell { display: inline-block; text-align: center; white-space: pre; }
+.fx-decode.is-decoding .fx-decode__cell:not(.is-locked) { opacity: 0.55; }
+
+/* Hero "Now building" line */
+.now-building {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ring);
+  font-size: 0.9375rem;
+  color: var(--text-dim);
+  transition: box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.now-building:hover { box-shadow: 0 0 0 1px var(--text); }
+.now-building:active { transform: scale(0.98); }
+.now-building__label { color: var(--text-muted); }
+.now-building__name { font-weight: 600; color: var(--text); }
+.now-building__desc { flex-basis: 100%; color: var(--text-muted); font-size: 0.875rem; }
+.now-building .soon-badge { margin-left: 0; }
+
+.project-card__badge .soon-badge { margin-left: 0.4rem; }
+
+/* ============================================================
+   Morph text (contact heading)
+   ============================================================ */
+.contact-cta__morph { display: block; }
+.fx-morph {
+  position: relative;
+  display: inline-block;
+  height: 1.25em;
+  vertical-align: top;
+  white-space: pre;
+}
+.fx-morph__letter, .fx-morph__ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  line-height: 1.25em;
+  white-space: pre;
+}
+.fx-morph__letter { will-change: transform; }
+.fx-morph__ruler { visibility: hidden; }
+
+/* ============================================================
+   Timeline as agent progress
+   ============================================================ */
+.fx-agent {
+  margin-bottom: 1.75rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ring);
+}
+.fx-agent__head { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.fx-agent__icon { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.fx-agent__icon svg, .fx-steps .timeline__dot svg { display: block; width: 100%; height: 100%; }
+.fx-agent[data-status="pending"] .fx-agent__icon { color: var(--border-hover); }
+.fx-agent[data-status="running"] .fx-agent__icon svg { animation: fx-spin 0.9s linear infinite; }
+.fx-agent__title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-agent__clock { flex: none; font-size: 0.875rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.fx-agent__log {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 380ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+.fx-agent__log-inner { overflow: hidden; min-height: 0; }
+.fx-agent__line {
+  display: block;
+  margin-top: 0.35rem;
+  padding-left: calc(16px + 0.65rem);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.4em;
+}
+.fx-agent__line.is-in { animation: fx-line-in 260ms var(--ease-out); }
+.fx-agent.is-collapsed .fx-agent__log { grid-template-rows: 0fr; opacity: 0; }
+.fx-agent.is-collapsed .fx-agent__title { white-space: normal; font-weight: 500; color: var(--text-dim); }
+
+@keyframes fx-line-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+
+/* Step icons replace the timeline dots */
+.timeline.fx-steps .timeline__dot,
+.timeline.fx-steps .timeline__node.open .timeline__dot,
+.timeline.fx-steps .timeline__node:hover .timeline__dot {
+  width: 18px;
+  height: 18px;
+  top: 16px;
+  transform: translateX(-9px);
+  padding: 1px;
+  border: 0;
+  background: var(--bg);
+  box-shadow: 0 0 0 3px var(--bg);
+  color: var(--border-hover);
+  transition: color 240ms var(--ease-out);
+}
+.timeline.fx-steps .timeline__node[data-status="running"] .timeline__dot,
+.timeline.fx-steps .timeline__node[data-status="done"] .timeline__dot { color: var(--accent); }
+.timeline.fx-steps .timeline__node[data-status="running"] .timeline__dot svg { animation: fx-spin 0.9s linear infinite; }
+.timeline.fx-steps .timeline__node[data-status="done"] .timeline__dot svg { animation: fx-pop 300ms var(--ease-out); }
+.timeline.fx-steps .timeline__node.is-running .timeline__header { border-color: var(--accent); }
+@keyframes fx-pop { from { transform: scale(0.6); } to { transform: none; } }
+
+.timeline.fx-steps::before { background: var(--border); }
+.fx-rail {
+  position: absolute;
+  left: -0.5px;
+  width: 2px;
+  top: 0;
+  height: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transition-property: top, height;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   Get in Touch popup: platform picker + draft composer
+   ============================================================ */
+.fx-contact [hidden] { display: none !important; }
+.fx-contact {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.fx-contact[open] { display: grid; place-items: center; }
+.fx-contact::backdrop {
+  background: rgba(12, 12, 12, 0.34);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.fx-contact.is-open::backdrop { opacity: 1; }
+
+.fx-contact__panel {
+  width: min(100%, 520px);
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 70px -24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.fx-contact.is-open .fx-contact__panel { opacity: 1; transform: none; }
+
+.fx-contact__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem 0.9rem 1.35rem;
+}
+.fx-contact__heading { flex: 1; min-width: 0; padding-top: 0.2rem; }
+.fx-contact__back + .fx-contact__heading { padding-left: 0; }
+.fx-contact__title { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.fx-contact__desc { margin-top: 0.2rem; font-size: 0.9375rem; color: var(--text-muted); }
+.fx-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-top: -0.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.fx-icon-btn:hover { background: var(--surface-2); color: var(--text); }
+.fx-icon-btn svg { width: 20px; height: 20px; }
+.fx-contact__back { margin-left: -0.5rem; }
+
+.fx-contact__viewport { overflow: hidden; padding: 2px 1.35rem 1.35rem; }
+
+/* Step 1: tiles */
+.fx-picker__label { margin: 0.35rem 0 0.55rem; font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); }
+.fx-picker__label ~ .fx-picker__label { margin-top: 1.1rem; }
+.fx-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.fx-contact.is-open .fx-tile-wrap { animation: fx-tile-in 340ms var(--ease-out) both; animation-delay: calc(var(--i) * 40ms + 60ms); }
+@keyframes fx-tile-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fx-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  min-height: 104px;
+  padding: 0.85rem 0.9rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--ring);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+@media (hover: hover) {
+  .fx-tile:hover { box-shadow: 0 0 0 1px var(--text), 0 8px 20px -14px rgba(0, 0, 0, 0.35); transform: translateY(-1px); }
+  .fx-tile:hover .fx-tile__icon { transform: scale(1.06); }
+}
+.fx-tile:active { transform: scale(0.98); }
+.fx-tile--link { min-height: 0; flex-direction: row; align-items: center; gap: 0.6rem; padding: 0.65rem 0.75rem; }
+.fx-tile--link .fx-tile__hint { display: none; }
+.fx-tile__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.45rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: transform 200ms var(--ease-out);
+}
+.fx-tile--link .fx-tile__icon { width: 30px; height: 30px; margin: 0; border-radius: 8px; }
+.fx-tile__icon svg { width: 19px; height: 19px; }
+.fx-tile--link .fx-tile__icon svg { width: 16px; height: 16px; }
+.fx-tile__icon--email { background: var(--accent); color: #fff; }
+.fx-tile__icon--whatsapp { background: #25d366; color: #fff; }
+.fx-tile__icon--linkedin { background: #0a66c2; color: #fff; }
+.fx-tile__name { font-weight: 600; font-size: 0.9375rem; line-height: 1.3; }
+.fx-tile__hint { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.35; }
+
+/* Channel switcher inside the composer */
+.fx-seg { display: inline-flex; gap: 2px; margin-bottom: 1rem; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.fx-seg__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.fx-seg__btn svg { width: 15px; height: 15px; }
+.fx-seg__btn:hover { color: var(--text); }
+.fx-seg__btn[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(20, 20, 19, 0.08), var(--ring); }
+.fx-contact__note { margin-top: 1rem; font-size: 0.875rem; color: var(--text-muted); }
+.fx-contact__note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-hover); }
+
+/* Step 2: draft */
+.fx-msg { display: flex; align-items: flex-start; gap: 0.6rem; }
+.fx-msg__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.fx-msg__text {
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px 14px 14px 14px;
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.fx-sent__reply.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+.fx-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0.75rem; }
+.fx-chip {
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--ring);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.fx-chip:hover { box-shadow: 0 0 0 1px var(--text); }
+.fx-chip[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+
+.fx-draft { border-radius: 14px; box-shadow: var(--ring); overflow: hidden; background: var(--surface); }
+.fx-draft__row {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+.fx-draft__row:focus-within, .fx-draft__body:focus-within { background: #fcfcfb; }
+.fx-draft__label { font-size: 0.8125rem; color: var(--text-muted); }
+.fx-draft__to { font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-draft__to span { color: var(--text-muted); }
+.fx-draft input, .fx-draft textarea {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+.fx-draft input { min-height: 40px; }
+.fx-draft input::placeholder { color: #a5a29b; }
+.fx-draft__body { display: block; }
+.fx-draft textarea { display: block; min-height: 170px; padding: 0.8rem 0.9rem; line-height: 1.55; resize: vertical; }
+.fx-draft input:focus-visible, .fx-draft textarea:focus-visible { box-shadow: none; }
+.fx-draft__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
+  border-top: 1px solid var(--border);
+}
+.fx-draft__hint { font-size: 0.8125rem; color: #b3261e; }
+.fx-send { gap: 0.5rem; padding: 0 1.1rem; width: auto; }
+.fx-send svg { width: 16px; height: 16px; }
+.fx-send:disabled { opacity: 0.55; cursor: progress; }
+.fx-draft.is-writing .fx-send__label::after { content: '…'; }
+
+.fx-sent { animation: fx-line-in 320ms var(--ease-out); }
+.fx-sent__card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 12px;
+  box-shadow: var(--ring);
+}
+.fx-sent__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  animation: fx-pop 360ms var(--ease-out);
+}
+.fx-sent__check svg { width: 18px; height: 18px; }
+.fx-sent__meta { display: flex; flex-direction: column; min-width: 0; }
+.fx-sent__title { font-weight: 600; }
+.fx-sent__subject { font-size: 0.875rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-sent__actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 1rem; padding-left: calc(28px + 0.6rem); }
+.fx-link {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-hover);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.fx-link:hover { text-decoration-color: var(--text); }
+
+/* Phones: the popup becomes a bottom sheet */
+@media (max-width: 600px) {
+  .fx-contact { padding: 0; }
+  .fx-contact[open] { place-items: end stretch; }
+  .fx-contact__panel {
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    max-height: 92svh;
+    overflow-y: auto;
+    transform: translateY(32px);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .fx-contact__viewport { padding: 2px 1rem 1.25rem; }
+  .fx-contact__head { padding: 1.1rem 0.75rem 0.8rem 1rem; }
+  .fx-picker { gap: 0.45rem; }
+  .fx-tile { min-height: 96px; padding: 0.7rem; }
+  .fx-tile__hint { font-size: 0.75rem; }
+  .fx-tile--link { min-height: 52px; padding: 0.55rem; gap: 0.5rem; }
+  .fx-seg { display: flex; }
+  .fx-seg__btn { flex: 1; justify-content: center; padding: 0 0.4rem; }
+  .fx-draft input, .fx-draft textarea { font-size: 16px; } /* no zoom on focus in iOS Safari */
+  .fx-draft textarea { min-height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-tw__caret, .soon-badge::before, .fx-agent__icon svg, .timeline__dot svg, .fx-sent__check,
+  .fx-contact.is-open .fx-tile-wrap, .fx-sent, .fx-agent__line.is-in { animation: none !important; }
+  .fx-contact__panel, .fx-contact::backdrop, .fx-agent__log, .fx-rail { transition: none; }
+  .fx-contact__panel { transform: none; }
+}

@@ -4,21 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohit Gaikwad | Technical Expertise</title>
+  <meta name="description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Sr. AIML Engineer.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://mohit-robo.github.io/Digital-Resume/expertise.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohit Gaikwad">
   <meta property="og:title" content="Mohit Gaikwad | Technical Expertise">
-  <meta property="og:description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Computer Vision Engineer.">
-
-  <meta name="description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Computer Vision Engineer.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <meta name="theme-color" content="#0D0F14">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2300C2A8'%3EM%3C/text%3E%3C/svg%3E">
+  <meta property="og:description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Sr. AIML Engineer.">
+  <meta property="og:url" content="https://mohit-robo.github.io/Digital-Resume/expertise.html">
+  <meta property="og:image" content="https://mohit-robo.github.io/Digital-Resume/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohit Gaikwad | Technical Expertise">
+  <meta name="twitter:description" content="Technical expertise, tools, and systems deployed in production by Mohit Gaikwad, Sr. AIML Engineer.">
+  <meta name="twitter:image" content="https://mohit-robo.github.io/Digital-Resume/assets/img/og-image.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/fx.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/expertise.css">
+  <link rel="preload" href="assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- NAVIGATION -->
   <nav class="nav">
@@ -26,11 +35,11 @@
       <a href="index.html" class="nav__logo">Mohit<span>.</span></a>
       <div class="nav__links">
         <a href="index.html">Home</a>
-        <a href="expertise.html" class="active" aria-current="page">Expertise</a>
+        <a href="expertise.html" class="active">Expertise</a>
         <a href="case-studies.html">Case Studies</a>
         <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
       </div>
-      <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -45,259 +54,246 @@
     <a href="mailto:mohitgaikwad2804@gmail.com" class="nav__cta">Get in Touch</a>
   </div>
 
-  <main id="main">
-    <header class="expertise-header container reveal">
-      <h1 class="expertise-header__title">Technical Expertise</h1>
-      <p class="expertise-header__sub">Tools and systems I have deployed in production.</p>
+  <main>
+    <header class="xp-hero container reveal">
+      <p class="xp-eyebrow">Expertise</p>
+      <h1 class="xp-hero__title">Platforms I have built, and the stack behind them.</h1>
+      <p class="xp-hero__sub">The platforms I have built, the skills behind them, and how my work has progressed.</p>
+      <ul class="xp-stats" role="list">
+        <li><strong>4+</strong><span>years in production</span></li>
+        <li><strong>150</strong><span>RTSP streams at ~20 FPS</span></li>
+        <li><strong>500+</strong><span>live cameras for ReID</span></li>
+        <li><strong>20+</strong><span>AI use cases deployed</span></li>
+      </ul>
     </header>
 
-    <section class="section container">
-      <div class="capabilities reveal">
+    <nav class="xp-tabs" aria-label="On this page">
+      <div class="container xp-tabs__inner">
+        <a href="#platforms">Platforms</a>
+        <a href="#skills">Skills and tools</a>
+        <a href="#progression">Progression</a>
+      </div>
+    </nav>
 
-        <!-- GROUP 1 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-            </div>
-            <h2 class="cap-group__title">Computer Vision</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">Object Detection</span>
-            <span class="tag">Image Segmentation</span>
-            <span class="tag">Multi-Object Tracking</span>
-            <span class="tag">Multi-Camera ReID</span>
-            <span class="tag">OCR / ANPR</span>
-            <span class="tag">Anomaly Detection</span>
-            <span class="tag">Zero-Shot Detection</span>
-            <span class="tag">Video Analytics</span>
-            <span class="tag">Feature Extraction</span>
-            <span class="tag">Face Recognition</span>
-            <span class="tag">Image Classification</span>
-            <span class="tag">Image Retrieval</span>
-          </div>
-
-          <div class="cap-subgroup">
-            <div class="cap-subgroup__label">Models</div>
-            <div class="cap-group__tags">
-              <span class="tag">YOLO</span>
-              <span class="tag">U-Net</span>
-              <span class="tag">DINO</span>
-              <span class="tag">SAM</span>
-              <span class="tag">D-Fine</span>
-              <span class="tag">CRAFT</span>
-              <span class="tag">ParSeq</span>
-              <span class="tag">Swin-T</span>
-              <span class="tag">CLIP</span>
-            </div>
-          </div>
-
-          <div class="cap-subgroup">
-            <div class="cap-subgroup__label">Tracking Algorithms</div>
-            <div class="cap-group__tags">
-              <span class="tag">ByteTrack</span>
-              <span class="tag">BoTSort</span>
-              <span class="tag">DeepSort</span>
-              <span class="tag">HybridSort</span>
-              <span class="tag">OC-SORT</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- GROUP 2 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            </div>
-            <h2 class="cap-group__title">Inference Optimization &amp; Deployment</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">TensorRT</span>
-            <span class="tag">Triton Inference Server</span>
-            <span class="tag">DeepStream</span>
-            <span class="tag">ONNX</span>
-            <span class="tag">GStreamer</span>
-            <span class="tag">Quantization (INT8/FP16)</span>
-            <span class="tag">Model Graph Surgery</span>
-            <span class="tag">Knowledge Distillation</span>
-            <span class="tag">Transfer Learning</span>
-          </div>
-        </div>
-
-        <!-- GROUP 3 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
-            </div>
-            <h2 class="cap-group__title">Edge &amp; Real-Time Systems</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">NVIDIA Jetson Xavier NX</span>
-            <span class="tag">Jetson Nano</span>
-            <span class="tag">Hailo Accelerators</span>
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">RTSP Streaming</span>
-            <span class="tag">Multi-stream Processing</span>
-          </div>
-        </div>
-
-        <!-- GROUP 4 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-            </div>
-            <h2 class="cap-group__title">ML Systems &amp; Pipelines</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">Docker</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">MLflow</span>
-            <span class="tag">DVC</span>
-            <span class="tag">Automated Training Pipelines</span>
-            <span class="tag">Model Evaluation Pipelines</span>
-            <span class="tag">Experiment Tracking</span>
-            <span class="tag">Production Debugging</span>
-          </div>
-        </div>
-
-        <!-- GROUP 5 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-            </div>
-            <h2 class="cap-group__title">Backend &amp; Infrastructure</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">REST APIs</span>
-            <span class="tag">Kafka</span>
-            <span class="tag">Redis</span>
-            <span class="tag">MongoDB</span>
-            <span class="tag">WebSocket / MQTT</span>
-            <span class="tag">AWS</span>
-          </div>
-        </div>
-
-        <!-- GROUP 6 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </div>
-            <h2 class="cap-group__title">Vector Search &amp; AI Infrastructure</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">FAISS</span>
-            <span class="tag">ChromaDB</span>
-            <span class="tag">Qdrant</span>
-            <span class="tag">Similarity Search</span>
-          </div>
-        </div>
-
-        <!-- GROUP 7 -->
-        <div class="cap-group">
-          <div class="cap-group__header">
-            <div class="cap-group__icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            </div>
-            <h2 class="cap-group__title">Languages</h2>
-          </div>
-          <div class="cap-group__tags">
-            <span class="tag">Python</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-
+    <section class="xp-section container" id="platforms" aria-labelledby="platforms-title">
+      <div class="xp-section__head">
+        <h2 class="xp-section__title" id="platforms-title">Platforms I have built</h2>
       </div>
 
-      <!-- PROFESSIONAL EVOLUTION -->
-      <div class="evolution reveal">
-        <h2 class="evolution__title">Professional Evolution</h2>
-        <div class="evo-flow">
-          <div class="evo-step">
-            <div class="evo-step__connector">
-              <div class="evo-step__dot">01</div>
-              <div class="evo-step__line"></div>
-            </div>
-            <div class="evo-step__content">
-              <div class="evo-step__year">2020</div>
-              <div class="evo-step__label">Embedded Systems</div>
-              <div class="evo-step__desc">Hardware-level integration and basic prototypes.</div>
-            </div>
+      <article class="xp-platform reveal" id="optivity">
+        <div class="xp-platform__top">
+          <div class="xp-platform__intro">
+            <p class="xp-platform__kicker">Machine learning lifecycle</p>
+            <h3 class="xp-platform__name">Optivity</h3>
+            <p class="xp-platform__summary">A platform for the whole machine learning lifecycle, from raw data to a deployed model. It is built to connect with other platforms, so teams can build, benchmark and deploy models faster.</p>
+            <p class="xp-platform__links"><a class="btn btn--outline" href="index.html#projects">Watch the demo</a></p>
           </div>
-
-          <div class="evo-step">
-            <div class="evo-step__connector">
-              <div class="evo-step__dot">02</div>
-              <div class="evo-step__line"></div>
-            </div>
-            <div class="evo-step__content">
-              <div class="evo-step__year">2021</div>
-              <div class="evo-step__label">Computer Vision Foundations</div>
-              <div class="evo-step__desc">Core algorithms, CNNs, and initial custom model training.</div>
-            </div>
-          </div>
-
-          <div class="evo-step">
-            <div class="evo-step__connector">
-              <div class="evo-step__dot">03</div>
-              <div class="evo-step__line"></div>
-            </div>
-            <div class="evo-step__content">
-              <div class="evo-step__year">2022</div>
-              <div class="evo-step__label">Traffic Surveillance &amp; Edge AI</div>
-              <div class="evo-step__desc">Real-world deployment, ANPR pipelines, and Jetson optimization.</div>
-            </div>
-          </div>
-
-          <div class="evo-step">
-            <div class="evo-step__connector">
-              <div class="evo-step__dot">04</div>
-              <div class="evo-step__line"></div>
-            </div>
-            <div class="evo-step__content">
-              <div class="evo-step__year">2023&ndash;2024</div>
-              <div class="evo-step__label">Production Multi-Camera Systems</div>
-              <div class="evo-step__desc">Large-scale ReID, cross-camera tracking, MLOps, and 500+ camera streams.</div>
-            </div>
-          </div>
-
-          <div class="evo-step">
-            <div class="evo-step__connector">
-              <div class="evo-step__dot">05</div>
-              <div class="evo-step__line"></div>
-            </div>
-            <div class="evo-step__content">
-              <div class="evo-step__year">2024&ndash;Present</div>
-              <div class="evo-step__label">Real-Time Industrial Vision</div>
-              <div class="evo-step__desc">High-speed inspection with TensorRT/Triton under sub-200ms latency limits.</div>
-            </div>
-          </div>
+            <figure class="xp-code" aria-label="optivity / workflow at a glance">
+              <figcaption class="xp-code__bar"><span class="xp-code__dots" aria-hidden="true"><i></i><i></i><i></i></span>optivity / workflow</figcaption>
+              <ol class="xp-code__body" role="list">
+                <li><span class="xp-code__k">01</span><span class="xp-code__v">Annotate</span></li>
+                <li><span class="xp-code__k">02</span><span class="xp-code__v">Version the data</span></li>
+                <li><span class="xp-code__k">03</span><span class="xp-code__v">Train</span></li>
+                <li><span class="xp-code__k">04</span><span class="xp-code__v">Benchmark</span></li>
+                <li><span class="xp-code__k">05</span><span class="xp-code__v">Test and deploy</span></li>
+                <li><span class="xp-code__k">06</span><span class="xp-code__v">Feed live events back</span></li>
+              </ol>
+            </figure>
         </div>
-      </div>
+        <ol class="xp-features" role="list">
+            <li class="xp-feature">
+              <span class="xp-feature__num">01</span>
+              <h4 class="xp-feature__title">AI-assisted annotation</h4>
+              <p>Bring in data and let AI label a first pass. You check the results, set a confidence level, and the AI labels the rest of the batch for you to review and correct.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">02</span>
+              <h4 class="xp-feature__title">Data management</h4>
+              <p>Browse datasets, see class statistics, and create reproducible versions using subsets, pre-processing and augmentation.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">03</span>
+              <h4 class="xp-feature__title">No-code training</h4>
+              <p>Pick the dataset version, hardware (CPU or GPU), model architecture and augmentation. Start from existing weights or a flagship checkpoint, and watch metrics, loss curves and system resources live.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">04</span>
+              <h4 class="xp-feature__title">Benchmarking</h4>
+              <p>Every model is benchmarked on the same data, and a leaderboard tracks improvement across versions.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">05</span>
+              <h4 class="xp-feature__title">Testing and pipelines</h4>
+              <p>A playground tests models on single images. Prebuilt recipes cover target devices, and a visual canvas chains models into pipelines that run on images, webcams or streams.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">06</span>
+              <h4 class="xp-feature__title">Automated feedback loop</h4>
+              <p>Events from Sentinel cameras become training data, so models can be fine-tuned, benchmarked by location and redeployed. Live events flow back into deployed models without manual hand-offs.</p>
+            </li>
+        </ol>
+      </article>
 
-      <!-- CURRENT EXPLORATION -->
-      <div class="exploration reveal">
-        <div class="exploration__label">Currently Exploring</div>
-        <h3 class="exploration__title">Next-Gen AI Systems</h3>
-        <div class="cap-group__tags">
-          <span class="tag">VLMs</span>
-          <span class="tag">Prompt Engineering</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">RAG Pipelines</span>
-          <span class="tag">Agentic Systems</span>
+      <article class="xp-platform reveal" id="sentinel">
+        <div class="xp-platform__top">
+          <div class="xp-platform__intro">
+            <p class="xp-platform__kicker">Video surveillance and traffic</p>
+            <h3 class="xp-platform__name">Sentinel</h3>
+            <p class="xp-platform__summary">The video surveillance and traffic platform I work on at Griffyn Robotech. It turns camera feeds into events that operators can act on, and it feeds Optivity with training data.</p>
+            <p class="xp-platform__where">It also secures gates and yards at ports, manages access and safety on school campuses, and protects sensitive zones in hospitals.</p>
+            <p class="xp-platform__links"><a class="btn btn--outline" href="case-studies.html#sentinel">Read the case study</a></p>
+          </div>
+            <figure class="xp-code" aria-label="sentinel / pipeline at a glance">
+              <figcaption class="xp-code__bar"><span class="xp-code__dots" aria-hidden="true"><i></i><i></i><i></i></span>sentinel / pipeline</figcaption>
+              <ol class="xp-code__body" role="list">
+                <li><span class="xp-code__k">in</span><span class="xp-code__v">150 RTSP camera streams, ~20 FPS</span></li>
+                <li><span class="xp-code__k">run</span><span class="xp-code__v">DeepStream on Jetson and Triton GPU servers</span></li>
+                <li><span class="xp-code__k">detect</span><span class="xp-code__v">ANPR, faces, violations through TensorRT models</span></li>
+                <li><span class="xp-code__k">route</span><span class="xp-code__v">Redis queues, Kafka event streaming</span></li>
+                <li><span class="xp-code__k">verify</span><span class="xp-code__v">VLM check with visual RAG</span></li>
+                <li><span class="xp-code__k">out</span><span class="xp-code__v">Live map, alerts and one dashboard</span></li>
+              </ol>
+            </figure>
         </div>
-      </div>
+        <ol class="xp-features" role="list">
+            <li class="xp-feature">
+              <span class="xp-feature__num">01</span>
+              <h4 class="xp-feature__title">One live map</h4>
+              <p>All cameras and events sit on a single map, so operators see the whole operation at a glance.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">02</span>
+              <h4 class="xp-feature__title">Real-time detection with evidence</h4>
+              <p>Reads vehicle number plates in real time, day or night, and flags infractions such as wrong-way driving. Opening an event shows the evidence, the vehicle details and the exact camera location.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">03</span>
+              <h4 class="xp-feature__title">Face recognition and intrusion alerts</h4>
+              <p>Identifies people on site and alerts staff when someone enters a restricted area. Every alert is tracked from detection to resolution, and vehicles or people can be registered to set area-specific access.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">04</span>
+              <h4 class="xp-feature__title">AI settings in a few clicks</h4>
+              <p>Detections such as helmets, wrong-side driving, triple riding and face recognition are switched on or off per camera.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">05</span>
+              <h4 class="xp-feature__title">Simple camera onboarding</h4>
+              <p>Add a camera with its RTSP details and credentials, choose its type, and place it on the map.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">06</span>
+              <h4 class="xp-feature__title">Any camera, with timeline playback</h4>
+              <p>PTZ, dome and fisheye cameras from any manufacturer can be integrated and calibrated on the map. Recorded footage is reviewed on a timeline.</p>
+            </li>
+            <li class="xp-feature">
+              <span class="xp-feature__num">07</span>
+              <h4 class="xp-feature__title">One dashboard</h4>
+              <p>Camera status and performance sit next to traffic and violation trends across days and weeks.</p>
+            </li>
+        </ol>
+      </article>
+    </section>
 
+    <section class="xp-section container" id="skills" aria-labelledby="skills-title">
+      <div class="xp-section__head">
+        <h2 class="xp-section__title" id="skills-title">Skills and tools</h2>
+        <p class="xp-section__sub">Grouped by the part of the system they belong to.</p>
+      </div>
+      <div class="xp-skills">
+          <article class="xp-skill xp-skill--wide reveal">
+            <h3 class="xp-skill__title">Computer Vision</h3>
+            <p class="xp-skill__desc">Detection, segmentation, tracking and recognition models trained for live cameras and production lines.</p>
+            <ul class="xp-tags" role="list"><li>Object Detection</li><li>Image Segmentation</li><li>Multi-Object Tracking</li><li>Multi-Camera ReID</li><li>OCR / ANPR</li><li>Anomaly Detection</li><li>Zero-Shot Detection</li><li>Video Analytics</li><li>Feature Extraction</li><li>Face Recognition</li><li>Image Classification</li><li>Image Retrieval</li><li>Zero-Shot Classification</li></ul>
+              <p class="xp-skill__sub">Models</p>
+              <ul class="xp-tags" role="list"><li>YOLO</li><li>U-Net</li><li>DINO</li><li>SAM</li><li>D-Fine</li><li>CRAFT</li><li>ParSeq</li><li>Swin-T</li><li>CLIP</li><li>SigLIP</li><li>DINOv3</li></ul>
+              <p class="xp-skill__sub">Tracking algorithms</p>
+              <ul class="xp-tags" role="list"><li>ByteTrack</li><li>BoTSort</li><li>DeepSort</li><li>HybridSort</li><li>OC-SORT</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">Inference Optimization &amp; Deployment</h3>
+            <p class="xp-skill__desc">Making models fast enough for real budgets: compiled engines, quantization and streaming pipelines.</p>
+            <ul class="xp-tags" role="list"><li>TensorRT</li><li>Triton Inference Server</li><li>vLLM</li><li>OpenVINO</li><li>DeepStream</li><li>ONNX</li><li>GStreamer</li><li>Quantization (INT8/FP16)</li><li>LoRA / QLoRA Fine-tuning</li><li>Model Graph Surgery</li><li>Knowledge Distillation</li><li>Transfer Learning</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">LLM / VLM Systems</h3>
+            <p class="xp-skill__desc">Serving and fine-tuning vision-language and language models behind an OpenAI-compatible API.</p>
+            <ul class="xp-tags" role="list"><li>vLLM (OpenAI API)</li><li>Qwen-VL 2B/3B</li><li>Qwen3 4B</li><li>Cosmos 32B</li><li>LoRA / QLoRA</li><li>Unsloth</li><li>SigLIP / CLIP / DINOv3 Retrieval</li><li>LangChain</li><li>LangGraph</li><li>RAG Pipelines</li><li>Hugging Face</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">Edge &amp; Real-Time Systems</h3>
+            <p class="xp-skill__desc">Running multi-stream video on Jetson and other edge devices.</p>
+            <ul class="xp-tags" role="list"><li>NVIDIA Jetson Xavier NX</li><li>Jetson Nano</li><li>Hailo Accelerators</li><li>Raspberry Pi</li><li>RTSP Streaming</li><li>Multi-stream Processing</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">ML Systems &amp; Pipelines</h3>
+            <p class="xp-skill__desc">Reproducible training, evaluation and release of models.</p>
+            <ul class="xp-tags" role="list"><li>Docker</li><li>CI/CD</li><li>MLflow</li><li>DVC</li><li>Automated Training Pipelines</li><li>Model Evaluation Pipelines</li><li>Experiment Tracking</li><li>Production Debugging</li><li>Model Registry &amp; Benchmarking</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">Backend &amp; Infrastructure</h3>
+            <p class="xp-skill__desc">The services, queues and storage around the models.</p>
+            <ul class="xp-tags" role="list"><li>FastAPI</li><li>REST APIs</li><li>Kafka</li><li>Redis</li><li>MongoDB</li><li>WebSocket / MQTT</li><li>PostgreSQL</li><li>S3-compatible Storage</li><li>AWS (exposure)</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">Vector Search &amp; AI Infrastructure</h3>
+            <p class="xp-skill__desc">Embedding search for retrieval and visual RAG.</p>
+            <ul class="xp-tags" role="list"><li>FAISS</li><li>ChromaDB</li><li>Qdrant</li><li>Similarity Search</li><li>Visual RAG</li></ul>
+          </article>
+          <article class="xp-skill reveal">
+            <h3 class="xp-skill__title">Languages</h3>
+            <p class="xp-skill__desc">What I write it all in.</p>
+            <ul class="xp-tags" role="list"><li>Python</li><li>SQL</li><li>C++ (beginner)</li></ul>
+          </article>
+      </div>
+    </section>
+
+    <section class="xp-section container" id="progression" aria-labelledby="progression-title">
+      <div class="xp-section__head">
+        <h2 class="xp-section__title" id="progression-title">How my work has progressed</h2>
+      </div>
+      <ol class="xp-steps reveal" role="list">
+          <li class="xp-step">
+            <span class="xp-step__year">2020</span>
+            <h3 class="xp-step__label">Embedded Systems</h3>
+            <p>Hardware level integration and basic prototypes.</p>
+          </li>
+          <li class="xp-step">
+            <span class="xp-step__year">2021</span>
+            <h3 class="xp-step__label">Computer Vision Foundations</h3>
+            <p>Core algorithms, CNNs, and initial custom model training.</p>
+          </li>
+          <li class="xp-step">
+            <span class="xp-step__year">2022</span>
+            <h3 class="xp-step__label">Traffic Surveillance &amp; Edge AI</h3>
+            <p>Real-world deployment, ANPR pipelines, Jetson optimization.</p>
+          </li>
+          <li class="xp-step">
+            <span class="xp-step__year">2023&ndash;2024</span>
+            <h3 class="xp-step__label">Production Multi-Camera Systems</h3>
+            <p>At-scale ReID, cross-camera tracking, MLOps, 500+ streams.</p>
+          </li>
+          <li class="xp-step">
+            <span class="xp-step__year">2024&ndash;Present</span>
+            <h3 class="xp-step__label">Real-Time Industrial Vision</h3>
+            <p>150-stream traffic platform, high-speed inspection, TensorRT/Triton, sub-200ms latency limits.</p>
+          </li>
+          <li class="xp-step xp-step--now">
+            <span class="xp-step__year">2025&ndash;Present</span>
+            <h3 class="xp-step__label">VLM/LLM Serving &amp; Fine-tuning</h3>
+            <p>vLLM serving, Qwen-VL LoRA/QLoRA adapters, visual RAG, now extending to clip-level scene understanding.</p>
+          </li>
+      </ol>
+
+      <aside class="xp-explore reveal" aria-labelledby="explore-title">
+        <h3 class="xp-explore__title" id="explore-title">Currently exploring</h3>
+        <ul class="xp-tags xp-tags--on-coral" role="list"><li>Clip-level Scene Understanding</li><li>Agentic Systems</li><li>Multimodal Retrieval</li></ul>
+      </aside>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer container">
+  <footer class="footer container reveal">
     <div class="footer__inner">
       <div class="footer__left">
         Mohit<span>.</span>
@@ -312,7 +308,7 @@
           LinkedIn
         </a>
         <a href="https://medium.com/@mohit_gaikwad" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"></path></svg>
           Medium
         </a>
         <a href="mailto:mohitgaikwad2804@gmail.com">
@@ -324,5 +320,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/fx/main.js"></script>
 </body>
 </html>

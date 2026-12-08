@@ -23,15 +23,12 @@ const mobileClose = document.getElementById('mobile-nav-close');
 if (hamburger && mobileNav) {
   hamburger.addEventListener('click', () => {
     mobileNav.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
-    if (mobileClose) mobileClose.focus();
   });
 }
 if (mobileClose && mobileNav) {
   mobileClose.addEventListener('click', () => {
     mobileNav.classList.remove('open');
-    if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.focus(); }
     document.body.style.overflow = '';
   });
 }
@@ -39,24 +36,17 @@ if (mobileNav) {
   mobileNav.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       mobileNav.classList.remove('open');
-      if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileNav.classList.contains('open')) mobileClose.click();
   });
 }
 
 /* ---- Scroll Reveal ---- */
 (function initReveal() {
-  const els = document.querySelectorAll('.reveal');
   const pref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (pref || !('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('visible'));
-    return;
-  }
+  if (pref) return;
 
+  const els = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -71,30 +61,15 @@ if (mobileNav) {
 
 /* ---- Timeline accordion (home page) ---- */
 document.querySelectorAll('.timeline__header').forEach(header => {
-  const node = header.closest('.timeline__node');
-  header.setAttribute('role', 'button');
-  header.setAttribute('tabindex', '0');
-  header.setAttribute('aria-expanded', node.classList.contains('open') ? 'true' : 'false');
-
-  const toggle = () => {
+  header.addEventListener('click', () => {
+    const node = header.closest('.timeline__node');
     const isOpen = node.classList.contains('open');
 
     // close all
-    document.querySelectorAll('.timeline__node.open').forEach(n => {
-      n.classList.remove('open');
-      n.querySelector('.timeline__header').setAttribute('aria-expanded', 'false');
-    });
+    document.querySelectorAll('.timeline__node.open').forEach(n => n.classList.remove('open'));
 
     // toggle clicked
-    if (!isOpen) {
-      node.classList.add('open');
-      header.setAttribute('aria-expanded', 'true');
-    }
-  };
-
-  header.addEventListener('click', toggle);
-  header.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    if (!isOpen) node.classList.add('open');
   });
 });
 
@@ -119,3 +94,45 @@ document.querySelectorAll('.timeline__header').forEach(header => {
   sections.forEach(s => io.observe(s));
 })();
 
+/* ---- Stagger children reveal ---- */
+document.querySelectorAll('[data-stagger]').forEach(container => {
+  const children = container.children;
+  Array.from(children).forEach((child, i) => {
+    child.style.transitionDelay = `${i * 80}ms`;
+  });
+});
+
+/* ---- Count-up for hero metrics (one authored motion moment) ---- */
+(function initMetricCounters() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const values = document.querySelectorAll('.metric__value');
+  if (reduce || !values.length || !('IntersectionObserver' in window)) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+
+      // The number is the first text node; the "+" or "/min" suffix lives in a span.
+      const node = Array.from(entry.target.childNodes).find(n => n.nodeType === 3);
+      if (!node) return;
+      const final = node.textContent.trim();
+      const target = parseFloat(final);
+      if (Number.isNaN(target)) return;
+
+      const decimals = (final.split('.')[1] || '').length;
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+        node.textContent = (target * eased).toFixed(decimals);
+        if (t < 1) requestAnimationFrame(tick);
+        else node.textContent = final;
+      };
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+
+  values.forEach(v => io.observe(v));
+})();
