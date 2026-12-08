@@ -58,7 +58,7 @@ const ICON = {
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.12 1.36-2.12 2.75V21h-4V9.75Z"/></svg>',
   github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   medium: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="12" rx="5.5" ry="5.8"/><ellipse cx="16.2" cy="12" rx="2.7" ry="5.4"/><ellipse cx="21.2" cy="12" rx="1" ry="4.9"/></svg>',
-  resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M12 11v6m-3-3 3 3 3-3"/></svg>',
+  resume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4 18-7Z"/></svg>',
@@ -102,7 +102,7 @@ const COMPOSE_TILES = [
 const LINK_TILES = [
   { id: 'github', name: 'GitHub', hint: 'Code', href: OWNER.github },
   { id: 'medium', name: 'Medium', hint: 'Articles', href: OWNER.medium },
-  { id: 'resume', name: 'Resume', hint: 'PDF', href: RESUME, download: true },
+  { id: 'resume', name: 'Resume', hint: 'PDF', href: RESUME, viewer: true },
 ];
 
 /**
@@ -116,7 +116,7 @@ function buildDialog() {
     `<li class="fx-tile-wrap" style="--i:${i}"><button type="button" class="fx-tile" data-channel="${t.id}">${tileInner(t)}</button></li>`
   )).join('');
   const linkTiles = LINK_TILES.map((t, i) => {
-    const extra = t.download ? 'download' : 'target="_blank" rel="noopener noreferrer"';
+    const extra = `target="_blank" rel="noopener noreferrer"${t.viewer ? ' data-resume' : ''}`;
     const tile = `<li class="fx-tile-wrap" style="--i:${i + 3}"><a class="fx-tile fx-tile--link" href="${t.href}" ${extra}>${tileInner(t)}</a></li>`;
 
     return tile;

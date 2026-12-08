@@ -526,3 +526,83 @@ html.fx-locked { overflow: hidden; }
   .fx-contact__panel, .fx-contact::backdrop, .fx-agent__log, .fx-rail { transition: none; }
   .fx-contact__panel { transform: none; }
 }
+
+/* ============================================================
+   Resume viewer popup: the PDF as a sheet of paper on a grey desk
+   ============================================================ */
+.fx-resume {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+.fx-resume[open] { display: grid; place-items: center; }
+.fx-resume::backdrop {
+  background: rgba(12, 12, 12, 0.5);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.fx-resume.is-open::backdrop { opacity: 1; }
+
+.fx-resume__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 940px);
+  height: min(100%, 1120px);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 70px -24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+}
+.fx-resume.is-open .fx-resume__panel { opacity: 1; transform: none; }
+
+.fx-resume__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+}
+.fx-resume__title { flex: 1; font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.fx-resume__title span {
+  margin-left: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.fx-resume__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.fx-resume__action:hover { background: var(--surface-2); color: var(--text); }
+.fx-resume__action svg { width: 18px; height: 18px; }
+.fx-resume__action--primary { background: var(--accent-fill); color: #fff; }
+.fx-resume__action--primary:hover { background: var(--accent-press); color: #fff; }
+.fx-resume__close { margin-top: 0; }
+
+.fx-resume__sheet { flex: 1; min-height: 0; background: var(--card-strong); }
+.fx-resume__frame { display: block; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 899px) { .fx-resume__action span { display: none; } .fx-resume__action { width: 40px; padding: 0; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-resume__panel, .fx-resume::backdrop { transition: none; }
+}
