@@ -21,7 +21,7 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-Serve the repository root from any static host, for example GitHub Pages. Link-preview tags use `https://mohit-robo.github.io/Digital-Resume/`; update the `og:` / `twitter:` / canonical URLs if the site lives elsewhere.
+Serve the repository root from any static host, for example GitHub Pages. Link-preview tags use `https://mohit-gaikwad.vercel.app/`; update the `og:` / `twitter:` / canonical URLs if the site lives elsewhere.
 
 ## Updating the resume
 
