@@ -3,7 +3,7 @@
 import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { BarChart3, Bot, Boxes, Cpu, GitBranch, LayoutGrid, Server, ShieldCheck, Terminal, Workflow } from "lucide-react";
-import { drivePreview, LAUNCH_VIDEO_URL } from "@/config";
+import { asset } from "@/config";
 import { TRAIN_CMD, TRAIN_OUT, WORKERS } from "@/data/demo";
 import { AppWindow, BookCall, FitWidth, Card, EASE, Eyebrow, Logo, Reveal, useClock } from "./ui";
 import { DataSurface, DeploySurface, EvalSurface, LabelSurface, TrainSurface, VersionSurface } from "./surfaces";
@@ -46,11 +46,7 @@ export function Hero() {
       </Reveal>
       <Reveal delay={0.2} className="mt-14" >
         <div id="film" className="scroll-mt-24 overflow-hidden rounded-2xl border border-[#E5E5E5] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.10)]">
-          {LAUNCH_VIDEO_URL ? (
-            <iframe className="aspect-video w-full rounded-xl bg-[#FAFAFA]" src={drivePreview(LAUNCH_VIDEO_URL)} title="ModelOps launch film" loading="lazy" allow="autoplay; fullscreen" allowFullScreen />
-          ) : (
-            <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-[#FAFAFA] text-sm font-medium text-neutral-500">Film coming soon</div>
-          )}
+          <video className="aspect-video w-full rounded-xl bg-[#FAFAFA]" src={asset("/launch.mp4")} poster={asset("/launch-poster.jpg")} controls preload="metadata" playsInline />
         </div>
       </Reveal>
     </section>
