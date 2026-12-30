@@ -7,6 +7,7 @@ Static HTML/CSS/JS site with no build step.
 - `index.html`: hero, about, timeline, projects
 - `expertise.html`: technical expertise
 - `case-studies.html`: case studies
+- `modelops/`: the ModelOps platform tour, a static build of `showcase/` (Next.js 14). Change `showcase/src`, then `cd showcase && npm install && npm run build` rewrites `modelops/`. The film and booking links are in `showcase/src/config.ts`.
 - `assets/`: CSS, JS, images and the downloadable resume (`assets/resume/`)
 - `assets/js/fx/`: motion effects (see the table in `DESIGN.md`)
 - `assets/css/theme.css`: colours and type (see `DESIGN.md`)
