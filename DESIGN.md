@@ -26,7 +26,7 @@ transcript was not available). Base rules live in `assets/css/polish.css`; colou
 1. **Readable by machines.** All content is real text in the HTML. It must be visible with JavaScript off
    (`.reveal` only hides content under `html.js`). Keep one `<h1>`, semantic landmarks, and the JSON-LD `Person` block.
 2. **Fit is obvious.** The hero names the role, the domain and the top proof points. Lead with the work that matches
-   the roles being applied for (currently Optivity first among personal projects).
+   the roles being applied for (currently ModelOps first among personal projects).
 3. **Know where AI stops.** Every number and claim on the site comes from the owner's own records or code. Never
    add a metric that is not in a résumé, repo or case study.
 4. **Prove impact with numbers.** Each project states a measured result (latency, accuracy, throughput, time saved).
@@ -62,7 +62,7 @@ paragraph and five numbered work items written from the résumé, each naming wh
 result. No callout cards. Then the timeline, projects and the brushed-black contact band.
 
 ## Expertise page structure
-Serif header with four résumé numbers, then on-this-page links. Platforms (Optivity, Sentinel): summary beside a
+Serif header with four résumé numbers, then on-this-page links. Platforms (ModelOps, Sentinel): summary beside a
 dark window that lists the workflow or pipeline, then numbered feature cards. Skills and tools as cards with a
 one-line purpose and tags (Computer Vision first, full width, dark). Progression as a horizontal rail with the
 current step marked, then a brushed-black "Currently exploring" band. Keep platform copy to what the products do.

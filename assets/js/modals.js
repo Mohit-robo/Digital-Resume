@@ -85,7 +85,7 @@ const PROJECT_DATA = {
   // ---- Personal Projects ----
   optivity: {
     index: 'Personal Project',
-    title: 'Optivity: Self-Hosted Computer Vision Platform',
+    title: 'ModelOps: Self-Hosted Computer Vision Platform',
     problem: 'Teams that cannot send data to the cloud still need a full computer vision workflow: labelling, dataset versioning, training, evaluation and deployment. Hosted tools assume cloud storage and per-image pricing.',
     approach: 'Container-first platform with a Next.js web studio, a FastAPI control plane, PostgreSQL metadata, S3-compatible artifact storage and a queue of CPU and remote GPU workers. Trained models export to ONNX and OpenVINO and are served through a REST API, a Python SDK and a CLI.',
     challenges: [
